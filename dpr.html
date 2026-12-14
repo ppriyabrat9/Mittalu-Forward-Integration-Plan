@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conductor Line Capex DPR | Mittalu Grid</title>
+<meta name="description" content="Indicative detailed project report for Mittalu's high-performance conductor line: capex, financing, projections, payback, IRR and sensitivities.">
+<meta name="theme-color" content="#140709">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="prog"></div>
+<nav class="nav">
+  <a class="brand lg" href="index.html"><img class="logo" src="assets/mittalu-logo-light.png" alt="Mittalu"><span class="ptag">Forward Integration Plan</span></a>
+  <div class="links" id="links">
+    <a href="#scope"><i>01</i>Scope</a><a href="#bench"><i>02</i>Benchmarks</a><a href="#capex"><i>03</i>Capex</a><a href="#machines"><i>04</i>Machinery</a><a href="#pl"><i>05</i>Projections</a><a href="#returns"><i>06</i>Returns</a><a href="#incentives"><i>07</i>Subsidies</a><a href="#sens"><i>08</i>Sensitivity</a><a href="#assume"><i>09</i>Assumptions</a>
+  </div>
+  <a class="psnav" href="Mittalu_Problem_Statement_Round1.pdf" target="_blank" rel="noopener" title="The case brief from Mittalu (PDF, 3 pages)">Problem statement <span>↗</span></a>
+  <a class="dlnav" href="Mittalu_Forward_Integration_Deck.pdf" download title="Download the MD deck (PDF, 7 pages)">Download PDF <span>↓</span></a>
+  <a class="home" href="index.html">← Main case</a>
+</nav>
+
+<header class="phero">
+  <div class="bg" data-img="6/6d/Overhead_power_line_stringing_CA_2013.jpg"></div>
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">Main case</a> / Deep dive 2 · Capex DPR</span>
+    <h1>Conductor line DPR: <span class="grad">₹98–151 crore, four-year payback.</span></h1>
+    <p class="sub">An indicative detailed project report for a <b>22,000 MT/year high-performance conductor line</b> beside Plant B, built from published project costs, the NPCS sample DPR and the IMARC plant-cost study. Every number below is live in the downloadable Excel model; change an input and the whole report recalculates.</p>
+    <div class="pstats">
+      <div class="hs"><div class="v num">₹<span data-count="124">0</span><small>cr</small></div><div class="l">Fixed capex, mid case (range ₹98–151 cr)</div></div>
+      <div class="hs"><div class="v num">₹<span data-count="865">0</span><small>cr</small></div><div class="l">Line revenue in Year 5</div></div>
+      <div class="hs"><div class="v num"><span data-count="16.1" data-dec="1">0</span><small>%</small></div><div class="l">Project IRR before subsidies; ~17–19% with state incentives</div></div>
+      <div class="hs"><div class="v num"><span data-count="4">0</span><small>years</small></div><div class="l">Payback of fixed capex from EBITDA</div></div>
+    </div>
+    <div class="dl">
+      <a class="dlb" href="Mittalu_Conductor_Line_DPR_Model.xlsx" download style="background:#fff;color:var(--ink)"><i>XLSX</i><span>DPR financial model<small>Inputs, capex, projections, returns</small></span></a>
+      <a class="dlb" href="Documents/aluminium-conductors-sample-project-report.pdf" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)"><i>PDF</i><span>NPCS sample DPR<small style="color:#E2CDD1">Reference structure</small></span></a>
+      <a class="dlb" href="javascript:window.print()" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)"><i>PDF</i><span>Save this page as PDF<small style="color:#E2CDD1">Print-ready layout</small></span></a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="scope">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">01</span><div><span class="eye">Project scope</span><h2>What the money buys: <em>capacity, alloy capability and approvals.</em></h2></div><p>Sized so that captive rod use reaches 1,350 MT/month by Year 3 and 1,600 MT/month by Year 5, inside the brief's 1,200–1,500 MT/month target band by Year 3.</p></div>
+    <div class="grid g4">
+      <div class="card stat rv"><div class="v num"><span data-count="22000">0</span><small>MT/yr</small></div><div class="l">Conductor capacity in two phases, beside Plant B</div></div>
+      <div class="card stat rv d1"><div class="v num"><span data-count="3">0</span><small>tiers</small></div><div class="l">Tier A ACSR/AAC · Tier B AL59/AAAC · Tier C HTLS</div></div>
+      <div class="card stat rv d2"><div class="v num"><span data-count="70">0</span><small>%</small></div><div class="l">Premium (Tier B + C) share of tonnes by Year 5</div></div>
+      <div class="card stat rv d3"><div class="v num"><span data-count="18">0</span><small>months</small></div><div class="l">Build and approval window before full ramp</div></div>
+    </div>
+    <div class="note rv"><b>Basis:</b> the brief describes Mittalu as a wire rod maker with no downstream line, so this DPR is costed as a <b>new (greenfield) conductor line</b>. Rod comes from Plant B's idle capacity, so no new rod mill is needed. Land is assumed available at the plant site; buying land would add to capex. Confirming the site is part of the 90-day validation.</div>
+  </div>
+</section>
+
+<section class="band sand" id="bench">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">02</span><div><span class="eye">Benchmarks</span><h2>Our cost per tonne sits inside <em>published ranges.</em></h2></div><p>Capex per tonne of annual capacity is the cleanest way to compare plants of different sizes. Ours is higher than plain-conductor plants because it includes alloy rod, trapezoidal wire and HTLS equipment.</p></div>
+    <div class="tw rv"><table class="tbl"><thead><tr><th>Reference</th><th>Capacity</th><th>Project cost</th><th class="c">₹ per annual MT</th><th>What it includes</th></tr></thead><tbody>
+      <tr><td><b>NPCS sample DPR</b></td><td>990 MT/yr</td><td>₹4.72 cr</td><td class="c">~47,600</td><td>Land, building, machinery, working-capital margin; small plain-conductor unit</td></tr>
+      <tr><td><b>IMARC plant study</b></td><td>20,000 MT/yr</td><td>₹80–120 cr</td><td class="c">40,000–60,000</td><td>Integrated conductor plant on bought-in rod; payback 4–6 yrs, IRR 16–22%</td></tr>
+      <tr><td><b>Group Nirmal expansion</b></td><td>60,000 MT/yr</td><td>₹150 cr</td><td class="c">~25,000</td><td>Brownfield conventional conductor capacity</td></tr>
+      <tr><td><b>DICABS rod mill</b></td><td>30,000 MT/yr</td><td>₹20 cr</td><td class="c">~6,700</td><td>AL59 alloy rod only (upstream step)</td></tr>
+      <tr class="win"><td><b>This DPR (mid)</b></td><td>22,000 MT/yr</td><td>₹124 cr</td><td class="c">~56,500</td><td>Alloy rod conversion, drawing, stranding, ageing, lab, HTLS module, 5% contingency</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="band dark2" id="capex">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">03</span><div><span class="eye">Capital cost and financing</span><h2>₹124 crore of plant, <em>plus ₹193 crore of working capital.</em></h2></div><p>Working capital is the larger cash need: a conductor is about 90% metal, held as stock and then as receivables. Banks typically fund 75% of it.</p></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="rv">
+        <table class="mini"><thead><tr><th>Item (₹ crore)</th><th class="r">Low</th><th class="r">High</th><th class="r">Mid</th></tr></thead><tbody id="capT"></tbody></table>
+        <p class="src">Splits follow IMARC's capex shares for a 20,000 MT/yr plant (drawing 18–22%, stranding 28–32%, heat treatment 6–8%, testing and handling 8–10%, utilities 6–8%, land, buildings and pre-operative 22–26%), with land removed and alloy rod and HTLS modules added.</p>
+      </div>
+      <div class="rv d1">
+        <svg class="chart" id="chFin" viewBox="0 0 560 230"></svg>
+        <div class="grid g2" style="margin-top:10px">
+          <div class="card stat glass"><div class="v num">₹93<small>cr</small></div><div class="l">Term loan, 75% of capex at 10.5%, 5 years</div></div>
+          <div class="card stat glass"><div class="v num">₹31<small>cr</small></div><div class="l">Promoter equity, 25% of capex</div></div>
+          <div class="card stat glass"><div class="v num">₹144<small>cr</small></div><div class="l">Bank cash credit, 75% of Year-3 working capital at 11%</div></div>
+          <div class="card stat glass"><div class="v num">₹48<small>cr</small></div><div class="l">Working-capital margin from internal accruals</div></div>
+        </div>
+        <p class="src">Financing ratios and rates follow the NPCS sample DPR (75:25 debt-equity, 10.5% term loan, 11% cash credit). Working-capital days: raw material 45, work in progress 5, finished goods 20, receivables 60, creditors 30.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="machines">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">04</span><div><span class="eye">Plant and machinery</span><h2>Seven equipment groups, <em>each with a clear job.</em></h2></div><p>Quantities to be fixed with vendor layouts; the list follows the NPCS machinery schedule extended for alloy and HTLS products.</p></div>
+    <div class="grid g4">
+      <div class="card rv"><span class="tag">₹10–20 cr</span><h3 style="margin-top:10px">Alloy rod conversion</h3><p>Alloying, degassing and post-rolling quench upgrades so Plant B's rod line can also cast 6201 and AL59 rod (BIS licence under IS 9997:2023).</p></div>
+      <div class="card rv d1"><span class="tag">₹18–24 cr</span><h3 style="margin-top:10px">Wire drawing</h3><p>Rod breakdown machines and trapezoidal-wire lines that turn 9.5 mm rod into strand wire.</p></div>
+      <div class="card rv d2"><span class="tag">₹26–34 cr</span><h3 style="margin-top:10px">Stranding</h3><p>Rigid stranders (up to 61 bobbins), tubular stranders and compacting heads.</p></div>
+      <div class="card rv d3"><span class="tag">₹5–8 cr</span><h3 style="margin-top:10px">Heat treatment</h3><p>Ageing ovens for alloy wire; annealing furnace for ACSS-type HTLS.</p></div>
+      <div class="card rv"><span class="tag">₹7–10 cr</span><h3 style="margin-top:10px">Lab and handling</h3><p>Tensile and stress-strain rigs, resistance bridge, EOT cranes, drum handling.</p></div>
+      <div class="card rv d1"><span class="tag">₹5–8 cr</span><h3 style="margin-top:10px">Utilities</h3><p>Transformer, power distribution, compressed air, cooling water.</p></div>
+      <div class="card rv d2"><span class="tag">₹12–20 cr</span><h3 style="margin-top:10px">Building and pre-ops</h3><p>New shed, foundations, trial runs, type-test fees and approvals.</p></div>
+      <div class="card red rv d3"><span class="tag w">₹10–20 cr · Gate 2</span><h3 style="margin-top:10px">HTLS module</h3><p style="color:#FFE1E6">Released only after a utility trial order and a technology partner are in place.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="pl">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">05</span><div><span class="eye">Five-year projections</span><h2>Revenue reaches ₹865 crore and <em>gross margin passes 10% by Year 5.</em></h2></div><p>Conductor line only (rod sold in the open market is excluded). EBITDA includes the ~3% margin the rod plant earns on captive rod.</p></div>
+    <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:16px;align-items:start">
+      <div class="tw rv"><table class="tbl" style="font-size:15px"><thead><tr><th>₹ crore</th><th class="c">Y1</th><th class="c">Y2</th><th class="c">Y3</th><th class="c">Y4</th><th class="c">Y5</th></tr></thead><tbody id="plT"></tbody></table></div>
+      <div class="card rv d1"><svg class="chart" id="chPL" viewBox="0 0 520 300"></svg><div class="legend"><span><i style="background:#C8102E"></i>Line revenue</span><span><i style="background:#18A97B"></i>EBITDA</span><span><i style="background:#F5A524"></i>Gross margin %</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark2" id="returns">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">06</span><div><span class="eye">Payback and returns</span><h2>Capex pays back in Year 4; <em>working capital is the slower recovery.</em></h2></div><p>Three payback views, from most to least generous. A banker will look at the middle one: fixed capex plus the 25% working-capital margin the company funds itself.</p></div>
+    <div class="grid g2" style="align-items:center">
+      <div class="rv"><svg class="chart" id="chPB" viewBox="0 0 560 300"></svg><div class="legend"><span><i style="background:#FFD3A1"></i>Fixed capex only</span><span><i style="background:#FF4D6A"></i>Plus 25% WC margin</span><span><i style="background:#9E8C90"></i>Plus full working capital</span></div></div>
+      <div class="grid g2">
+        <div class="card stat glass rv"><div class="v num">4 yrs</div><div class="l">Payback of fixed capex from EBITDA</div></div>
+        <div class="card stat glass rv d1"><div class="v num">5 yrs</div><div class="l">Payback including 25% working-capital margin</div></div>
+        <div class="card stat glass rv d2"><div class="v num">16.1%</div><div class="l">Project IRR, 10 years, after tax, full WC (IMARC range 16–22%)</div></div>
+        <div class="card stat glass rv d3"><div class="v num">~52%</div><div class="l">Break-even utilisation in Year 3 (~11,350 MT); EBITDA break-even ~4,500 MT</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="incentives">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">07</span><div><span class="eye">Government schemes and subsidies (illustrative)</span><h2>State incentives could lift IRR from 16.1% to <em>about 17–19%.</em> The base case excludes them.</h2></div><p>The brief does not name the plants' state, so the value depends on location. Rajasthan's Investment Promotion Scheme 2024 (RIPS) is used below as an illustrative North Indian scheme; Uttar Pradesh, Haryana and Punjab run comparable capital-subsidy and SGST schemes. At ₹98–151 cr of fixed capital it falls in the "Large" band (₹50–300 cr, at least 100 employees). The company chooses one main incentive; the others below stack on top.</p></div>
+    <div class="grid" style="grid-template-columns:1.35fr 1fr;gap:16px;align-items:start">
+      <div class="tw rv"><table class="tbl" style="font-size:15px"><thead><tr><th>Scheme</th><th>What it gives</th><th>Value for this project</th></tr></thead><tbody>
+        <tr class="win"><td><b>RIPS: turnover-linked incentive</b><br><small>Option B, one of three</small></td><td>1.20% / 1.40% / 1.65% of net sales a year for 10 years, depending on the area category</td><td><b>₹88–121 cr over 10 years</b>; IRR 18.4–19.3%*</td></tr>
+        <tr><td><b>RIPS: capital subsidy</b><br><small>Option A</small></td><td>13% / 17% / 20% of eligible fixed capital, paid in 10 yearly instalments</td><td><b>₹16–25 cr</b>; effective capex ₹99–108 cr; IRR 16.7–17.1%</td></tr>
+        <tr><td><b>RIPS: investment subsidy</b><br><small>Option C</small></td><td>75% of state GST deposited, for 7 years</td><td>Small: most conductor sales are inter-state (IGST)</td></tr>
+        <tr><td><b>RIPS: interest subsidy</b></td><td>5% on plant and machinery loans for 5 years, capped at 2.5% of fixed capital</td><td>~₹3 cr</td></tr>
+        <tr><td><b>RIPS: employment booster</b></td><td>+10–15% on the chosen incentive if jobs reach 1.5–2.5x the 100-job threshold</td><td>+₹2–18 cr, depending on option and hiring</td></tr>
+        <tr><td><b>RIPS: duties and charges</b></td><td>100% electricity duty exemption for 7 years; 100% stamp duty and land conversion charges (in stages)</td><td>Lower power cost; small one-time saving</td></tr>
+        <tr><td><b>RIPS: green incentives</b></td><td>50% of environmental infrastructure cost; electricity duty exemption on captive renewables</td><td>Supports a rooftop solar plant</td></tr>
+        <tr><td><b>EPCG (central)</b></td><td>Zero customs duty and IGST on imported machinery, against exports worth 6x the duty saved within 6 years</td><td>Cuts the cost of imported stranders and drawing lines; obligation covered by the export plan</td></tr>
+        <tr><td><b>Advance Authorisation (central)</b></td><td>Duty-free import of metal inputs used for export orders</td><td>Keeps export prices competitive</td></tr>
+        <tr><td><b>MSME schemes</b></td><td>Collateral-free credit and similar support</td><td>Unlikely to apply at ~₹700 cr turnover; confirm by entity</td></tr>
+      </tbody></table></div>
+      <div class="rv d1">
+        <div class="card"><span class="tag">Project IRR with incentives</span><svg class="chart" id="chInc" viewBox="0 0 520 250" style="margin-top:10px"></svg></div>
+        <div class="note"><b>Recommendation:</b> apply under the plant state's scheme before placing machinery orders. Choose the turnover-linked incentive if the state confirms that the line's sales qualify in full and no overall ceiling applies; otherwise take the capital subsidy. Add EPCG for imported equipment.</div>
+        <div class="note">*Turnover-linked values assume all line revenue counts and only the yearly caps apply. Both points, and the plant's state and area category, must be confirmed with the state agency. The model's "Incentives" sheet recalculates all options.</div>
+      </div>
+    </div>
+    <p class="src">Rajasthan Investment Promotion Scheme 2024 (Finance Department order, 8 Oct 2024); DGFT Foreign Trade Policy, Chapter 5 (EPCG); MyScheme (EPCG).</p>
+  </div>
+</section>
+
+<section class="band" id="sens">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">08</span><div><span class="eye">Sensitivity</span><h2>A one-year ramp delay hurts most. <em>Capex overruns matter less.</em></h2></div><p>Project IRR when one input moves and everything else stays at base (16.1%). This tells management which risks to manage first: approvals and order timing.</p></div>
+    <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:16px;align-items:center">
+      <svg class="chart rv" id="chTor" viewBox="0 0 620 330"></svg>
+      <div class="grid" style="gap:10px">
+        <div class="tldr rv"><b>Ramp timing</b> (12.5% if delayed a year): approvals and type tests must start in month 1, before machines arrive.</div>
+        <div class="tldr rv d1"><b>Premium mix and AL59 margin</b> (14.3–17.9%): the line pays only if utilities buy the higher tiers, so sales effort goes there.</div>
+        <div class="tldr rv d2"><b>Capex</b> (14.2–18.3%): a 25% overrun costs about 2 points of IRR.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="assume">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">09</span><div><span class="eye">Key assumptions</span><h2>What drives the model and <em>where each number comes from.</em></h2></div><p>All inputs are blue cells in the Excel model. Planning estimates are marked; they are the first items to replace with Mittalu data.</p></div>
+    <div class="tw rv"><table class="tbl" style="font-size:15px"><thead><tr><th>Input</th><th>Value</th><th>Basis</th></tr></thead><tbody>
+      <tr><td>Rod transfer price</td><td>₹3.30 lakh/MT</td><td>NALCO WE10 ₹3,31,650 (10 Dec 2026); Hindalco EC rod ₹3,31,500 (11 Dec 2026)</td></tr>
+      <tr><td>Selling price: Tier A / B / C</td><td>₹3.65 / 3.95 / 5.60 lakh/MT</td><td>Planning estimate: rod cost plus conversion; HTLS includes core materials</td></tr>
+      <tr><td>Gross margin: Tier A / B / C</td><td>4.5% / 10% / 16%</td><td>Tier A near commodity converters; Tier B anchored to Apar's conductor EBITDA plus overheads; Tier C inside IMARC's 12–20% range</td></tr>
+      <tr><td>Captive rod ramp</td><td>350 → 800 → 1,350 → 1,500 → 1,600 MT/month</td><td>Ramp plan in the main case</td></tr>
+      <tr><td>Premium share</td><td>25% → 70%</td><td>Mix plan; 8% gross margin needs ~42% premium</td></tr>
+      <tr><td>New overheads</td><td>₹12–25 cr/yr</td><td>Sales engine, application engineering and laboratory team</td></tr>
+      <tr><td>Working-capital days, financing, tax</td><td>45/5/20/60/30 days; 75:25; 10.5% and 11%; 25% tax</td><td>NPCS sample DPR norms</td></tr>
+    </tbody></table></div>
+    <div class="dl rv"><a class="dlb" href="Mittalu_Conductor_Line_DPR_Model.xlsx" download><i>XLSX</i><span>Download the live model<small>447 formulas incl. subsidies, zero errors</small></span></a><a class="dlb" href="sales-engine.html"><i>NEXT</i><span>How we sell the output<small>Deep dive 3: sales plan</small></span></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid" style="grid-template-columns:1fr 3fr;gap:30px">
+      <div><a class="brand lg" href="index.html"><img class="logo" src="assets/mittalu-logo-light.png" alt="Mittalu"></a><p style="margin-top:14px">Deep dive 2 of 3. Indicative pre-feasibility estimate, not a bankable DPR; vendor quotations and plant data will replace planning estimates. Prepared by Preetam Priyabrat, December 2026.</p><p style="margin-top:10px"><a href="index.html">Main case</a> · <a href="conductors.html">Conductor guide</a> · <a href="sales-engine.html">GTM and sales plan</a></p></div>
+      <div><h4>Sources</h4><ol>
+        <li><a href="Documents/aluminium-conductors-sample-project-report.pdf">NPCS (NIIR): aluminium conductors sample project report</a></li>
+        <li><a href="https://www.imarcgroup.com/aluminum-conductor-manufacturing-plant-project-report">IMARC Group: aluminium conductor manufacturing plant project report, 2026</a></li>
+        <li><a href="https://www.wirecable.in/?p=37879">Wire &amp; Cable India: Group Nirmal ₹150 crore aluminium expansion, Apr 2026</a></li>
+        <li><a href="https://www.alcircle.com/news/dicabs-nextgen-ramps-up-vadodara-output-with-second-rod-mill-launch-115694">AlCircle: DICABS Nextgen second rod mill, Sep 2025</a></li>
+        <li><a href="Documents/Wire-rod-10-12-26.pdf">NALCO wire rod price circular, 10 Dec 2026</a></li>
+        <li><a href="Documents/primary-ready-reckoner-11-december-2026.pdf">Hindalco primary ready reckoner, 11 Dec 2026</a></li>
+        <li><a href="https://www.apar.com/">Apar Industries: investor presentations, conductor EBITDA per MT</a></li>
+        <li><a href="https://www.epch.in/sites/default/files/policies/RIPS-2024-Notified-on-8-10-2024.pdf">Government of Rajasthan: RIPS 2024 order, 8 Oct 2024</a></li>
+        <li><a href="https://myscheme.gov.in/schemes/epcg">MyScheme: Export Promotion Capital Goods (EPCG) scheme</a></li>
+        <li><a href="Mittalu_Conductor_Line_DPR_Model.xlsx">Mittalu conductor line DPR model (this analysis)</a></li>
+      </ol></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+const CX=[['Alloy rod upgrade at Plant B',10,20],['Wire drawing incl. trapezoidal',18,24],['Stranding lines',26,34],['Heat treatment',5,8],['Testing lab, cranes, drums',7,10],['Utilities and electricals',5,8],['Buildings and pre-operative',12,20],['HTLS module (Gate 2)',10,20]];
+let lo=0,hi=0;$('#capT').innerHTML=CX.map(r=>{lo+=r[1];hi+=r[2];return`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r">${((r[1]+r[2])/2).toFixed(1)}</td></tr>`}).join('')+`<tr><td>Contingency 5%</td><td class="r">${(lo*.05).toFixed(1)}</td><td class="r">${(hi*.05).toFixed(1)}</td><td class="r">${((lo+hi)/2*.05).toFixed(1)}</td></tr><tr class="t"><td>Total fixed capex</td><td class="r">${(lo*1.05).toFixed(1)}</td><td class="r">${(hi*1.05).toFixed(1)}</td><td class="r" style="color:var(--hot)">${((lo+hi)/2*1.05).toFixed(1)}</td></tr>`;
+(function(){const s=$('#chFin'),d=[['Fixed capex',124.4,[[93.3,'#FF4D6A','Term loan'],[31.1,'#FFD3A1','Equity']]],['Working capital (Y3)',192.6,[[144.4,'#A30D25','Cash credit'],[48.2,'#F5A524','Margin']]]],L=150,Wd=560,mx=200,x=v=>L+v/mx*(Wd-L-30);
+ d.forEach((r,i)=>{const y=20+i*90;el('text',{x:L-12,y:y+30,'text-anchor':'end',style:'fill:#fff;font-weight:800;font-size:14px'},s).textContent=r[0];
+  let c=L;r[2].forEach((p,k)=>{const w=x(p[0])-L;el('rect',{x:c,y:y+8,width:w-2,height:36,fill:p[1],rx:8,class:'growx',style:`transition-delay:${i*.2+k*.15}s`},s);
+   el('text',{x:c+8,y:y+31,style:'fill:#140709;font-weight:800;font-size:12.5px'},s).textContent='₹'+p[0].toFixed(0)+' cr';el('text',{x:c+4,y:y+62,style:'fill:#CDB7BC;font-size:12px;font-weight:700'},s).textContent=p[2];c+=w});
+  el('text',{x:c+8,y:y+31,style:'fill:#fff;font-weight:800'},s).textContent='₹'+r[1].toFixed(0)+' cr'});})();
+const P=[['Conductor output (MT)',[4536,10368,17496,19440,20736],0],['Line revenue',[174.0,413.2,720.8,808.1,865.1],1],['Gross profit',[11.6,34.1,69.1,80.3,87.2],1],['Gross margin',[6.7,8.3,9.6,9.9,10.1],'%'],['Rod margin on captive rod',[4.2,9.5,16.0,17.8,19.0],1],['New overheads',[-12,-18,-22,-24,-25],1],['EBITDA',[3.8,25.6,63.1,74.1,81.2],1],['Profit after tax',[-21.4,-2.9,22.4,30.7,36.6],1],['Working capital',[47.1,111.0,192.6,215.6,230.6],1]];
+$('#plT').innerHTML=P.map(r=>`<tr${r[0]=='EBITDA'||r[0]=='Line revenue'?' class="win"':''}><td><b>${r[0]}</b></td>${r[1].map(v=>`<td class="c num">${r[2]=='%'?v.toFixed(1)+'%':r[2]?(v<0?'('+fmt(-v,1)+')':fmt(v,1)):fmt(v)}</td>`).join('')}</tr>`).join('');
+(function(){const s=$('#chPL'),R=[174,413,721,808,865],E=[3.8,25.6,63.1,74.1,81.2],G=[6.7,8.3,9.6,9.9,10.1],Wd=520,H=300,L=40,Rr=40,T=20,B=34,y=v=>T+(1-v/1400)*(H-T-B),yg=v=>T+(11-v)/5*80,bw=(Wd-L-Rr)/5;
+ [0,350,700,1050,1400].forEach(v=>{el('line',{x1:L,x2:Wd-Rr,y1:y(v),y2:y(v),class:'ax'},s);el('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},s).textContent=v});
+ R.forEach((r,i)=>{const x=L+i*bw+bw*.18,w=bw*.3;const g=el('g',{class:'grow',style:`transition-delay:${i*.12}s`},s);el('rect',{x,y:y(r),width:w,height:y(0)-y(r),fill:'#C8102E',rx:5},g);el('rect',{x:x+w+3,y:y(E[i]),width:w,height:y(0)-y(E[i]),fill:'#18A97B',rx:5},g);
+  el('text',{x:x+w/2,y:y(r)-6,'text-anchor':'middle',style:'font-weight:800;fill:#140709'},s).textContent=r;el('text',{x:x+w,y:H-10,'text-anchor':'middle',style:'font-weight:700'},s).textContent='Y'+(i+1)});
+ const pts=G.map((g,i)=>[L+i*bw+bw*.5,yg(g)]);el('path',{d:'M'+pts.map(p=>p.join(',')).join(' L'),fill:'none',stroke:'#F5A524','stroke-width':3,class:'draw'},s);
+ pts.forEach((p,i)=>{el('circle',{cx:p[0],cy:p[1],r:5,fill:'#F5A524'},s);el('text',{x:p[0],y:p[1]-10,'text-anchor':'middle',style:'fill:#9A5B00;font-weight:800'},s).textContent=G[i]+'%'});})();
+(function(){const s=$('#chPB'),A=[-124.4,-120.7,-95.1,-31.9,42.2,123.4,204.6],Bm=[-124.4,-132.4,-122.8,-87.6,-29.4,35.8,104.6],C=[-124.4,-167.7,-206.1,-232.0,-191.1,-137.2,-68.4],Wd=560,H=300,L=46,R=14,T=30,B=30,lo=-250,hi=220,y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),x=i=>L+i*(Wd-L-R)/6;
+ [-200,-100,0,100,200].forEach(v=>{el('line',{x1:L,x2:Wd-R,y1:y(v),y2:y(v),class:'ax',style:v==0?'stroke:rgba(255,255,255,.5)':''},s);el('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},s).textContent=v});
+ [[C,'#9E8C90'],[Bm,'#FF4D6A'],[A,'#FFD3A1']].forEach(([d,c])=>{el('path',{d:'M'+d.map((v,i)=>x(i)+','+y(v)).join(' L'),fill:'none',stroke:c,'stroke-width':3.5,class:'draw'},s);d.forEach((v,i)=>el('circle',{cx:x(i),cy:y(v),r:4,fill:c},s))});
+ ['Y0','Y1','Y2','Y3','Y4','Y5','Y6'].forEach((t,i)=>el('text',{x:x(i),y:H-8,'text-anchor':'middle',style:'font-weight:700'},s).textContent=t);
+ el('text',{x:L,y:14,style:'fill:#fff;font-weight:700'},s).textContent='Cumulative cash, ₹ crore';})();
+(function(){const s=$('#chTor'),base=16.1,d=[['Ramp delayed 1 year',12.5,16.1],['Tier B margin 8% / 12%',14.3,17.9],['Premium share −10 / +10 pts',14.4,17.7],['Capex ₹151 cr / ₹98 cr',14.2,18.3],['HTLS margin 12% / 16%',14.2,16.1],['Working capital +30 days',14.2,16.1],['Tier A margin 3% / 4.5%',15.1,16.1]],L=230,Wd=620,lo=11,hi=19.5,x=v=>L+(v-lo)/(hi-lo)*(Wd-L-20);
+ el('line',{x1:x(base),x2:x(base),y1:4,y2:310,stroke:'#140709','stroke-width':2},s);el('text',{x:x(base),y:326,'text-anchor':'middle',style:'font-weight:800;fill:#140709'},s).textContent='Base 16.1%';
+ d.forEach((r,i)=>{const y=12+i*42;el('text',{x:L-10,y:y+19,'text-anchor':'end',style:'font-weight:700;font-size:13px;fill:#140709'},s).textContent=r[0];
+  el('rect',{x:x(r[1]),y:y+4,width:x(base)-x(r[1]),height:22,fill:'#C8102E',rx:5,class:'growx'},s);if(r[2]>base)el('rect',{x:x(base),y:y+4,width:x(r[2])-x(base),height:22,fill:'#18A97B',rx:5,class:'growx'},s);
+  el('text',{x:x(r[1])-6,y:y+20,'text-anchor':'end',style:'font-weight:800;fill:#C8102E'},s).textContent=r[1]+'%';if(r[2]>base)el('text',{x:x(r[2])+6,y:y+20,style:'font-weight:800;fill:#0E7A57'},s).textContent=r[2]+'%'});})();
+(function(){const s=$('#chInc'),d=[['Before subsidies',16.1],['Capital subsidy 13%',16.7],['Capital subsidy 20%',17.1],['Turnover incentive 1.20%',18.4],['Turnover incentive 1.65%',19.3]],L=170,Wd=520,x=v=>L+v/22*(Wd-L-50);
+ d.forEach((r,i)=>{const y=8+i*46;el('text',{x:L-10,y:y+20,'text-anchor':'end',style:'font-weight:700;font-size:13px;fill:#140709'},s).textContent=r[0];
+  el('rect',{x:L,y:y+6,width:x(r[1])-L,height:22,rx:6,fill:i==0?'#9E8C90':i<3?'#FF4D6A':'#C8102E',class:'growx',style:`transition-delay:${i*.12}s`},s);
+  el('text',{x:x(r[1])+8,y:y+22,style:'font-weight:800;fill:#140709'},s).textContent=r[1]+'%'});})();
+</script>
+</body>
+</html>

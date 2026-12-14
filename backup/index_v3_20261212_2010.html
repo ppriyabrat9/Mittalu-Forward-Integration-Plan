@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mittalu Grid | Forward Integration Case Response</title>
+<meta name="description" content="One forward-integration line for Mittalu Private Limited: high-performance overhead conductors from our own alloy rod. Constraints, numbers, trade-offs, clarifying questions and deep dives.">
+<meta name="theme-color" content="#140709">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C8102E;--red2:#A30D25;--red3:#7A0A1C;--hot:#FF4D6A;--rose:#FF8A9A;--blush:#FBECEE;--pink2:#F3C9CF;
+  --ink:#140709;--cream:#FBF7F4;--sand:#F3EBE4;--line:#EADFD8;--muted:#6B5A5E;--amber:#F5A524;--mint:#18A97B;
+  --fd:"Unbounded",system-ui,sans-serif;--fb:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;
+  --r:22px;--pad:clamp(14px,2.6vw,34px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--fb);font-size:17.5px;line-height:1.55;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.08}
+.wrap{max-width:1380px;margin:0 auto;padding:0 var(--pad)}
+.num{font-variant-numeric:tabular-nums}
+.grad{background:linear-gradient(90deg,#FF8A9A,#FFD3A1 50%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* NAV */
+.nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;width:min(1360px,calc(100% - 20px));display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(20,7,9,.8);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--fd);font-weight:800;font-size:14px;color:#fff;white-space:nowrap;text-decoration:none}
+.brand b{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--red);font-size:15px}
+.brand span{color:var(--rose)}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:13.5px;font-weight:600;color:#E9D9DC;text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:.25s}
+.links a i{font-style:normal;color:var(--rose);font-family:var(--fm);font-size:11px;margin-right:4px}
+.links a:hover,.links a.on{background:var(--red);color:#fff}.links a.on i,.links a:hover i{color:#FFD3DA}
+.prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--hot),#FFD3A1);z-index:70;width:0}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;color:#fff;overflow:hidden;background:var(--ink);display:flex;align-items:center;padding:110px 0 90px}
+.hero .bg{position:absolute;inset:0;background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Transmission_Tower%2C_Kalindi_Kunj_-_panoramio.jpg/960px-Transmission_Tower%2C_Kalindi_Kunj_-_panoramio.jpg') center/cover;opacity:.35;transform:scale(1.1);animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.22) translate(-2%,-2%)}}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 15% 10%,rgba(200,16,46,.85),transparent 60%),radial-gradient(700px 500px at 90% 90%,rgba(255,77,106,.45),transparent 60%),linear-gradient(180deg,rgba(20,7,9,.2),rgba(20,7,9,.95));z-index:1}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);z-index:1;animation:float 10s ease-in-out infinite}
+.b1{width:380px;height:380px;background:#FF4D6A;opacity:.35;right:8%;top:12%}
+.b2{width:260px;height:260px;background:#FFB36B;opacity:.22;left:40%;bottom:8%;animation-delay:-4s}
+@keyframes float{50%{transform:translate(20px,-26px)}}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;width:100%}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--hot);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,77,106,.7)}70%{box-shadow:0 0 0 10px rgba(255,77,106,0)}100%{box-shadow:0 0 0 0 rgba(255,77,106,0)}}
+.hero h1{font-size:clamp(36px,5vw,74px);font-weight:900;margin:18px 0 16px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:4px}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.15s}
+@keyframes rise{to{transform:none}}
+.hero .sub{font-size:clamp(18px,1.6vw,22px);color:#F3DDE1;max-width:640px}
+.hero .sub b{color:#fff}
+.ctas{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:800;font-size:15.5px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:linear-gradient(90deg,var(--red),var(--hot));color:#fff;box-shadow:0 10px 30px rgba(200,16,46,.45)}
+.btn.p:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{60%,100%{left:130%}}
+.btn.g{border:1.5px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+.visual{position:relative;height:500px}
+.vcard{position:absolute;inset:30px 20px 40px 40px;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:bob 7s ease-in-out infinite}
+.vcard img{width:100%;height:100%;object-fit:cover}
+.vcard .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(0deg,rgba(20,7,9,.95),transparent);font-size:14px}
+.vcard .cap b{font-family:var(--fd);font-size:17px;display:block}
+@keyframes bob{0%,100%{transform:rotate(2deg)}50%{transform:rotate(2deg) translateY(-12px)}}
+.toast{position:absolute;z-index:3;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 14px 34px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:600;animation:bob2 5s ease-in-out infinite;white-space:nowrap}
+.toast .ic{width:10px;height:38px;border-radius:6px;background:linear-gradient(180deg,var(--red),var(--hot))}
+.toast b{display:block;font-family:var(--fd);font-size:17px;color:var(--red)}
+@keyframes bob2{50%{transform:translateY(-10px)}}
+.t1{top:0;left:0}.t2{top:120px;right:-6px;animation-delay:-1.5s}.t3{bottom:10px;left:-10px;animation-delay:-3s}.t4{bottom:110px;right:0;animation-delay:-2.2s}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.hs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 18px;backdrop-filter:blur(6px);transition:.3s}
+.hs:hover{background:rgba(255,255,255,.14);transform:translateY(-4px)}
+.hs .v{font-family:var(--fd);font-size:clamp(24px,2.6vw,36px);font-weight:800}
+.hs .v small{font-size:14px;font-weight:600;opacity:.8;margin-left:4px}
+.hs .l{font-size:14.5px;color:#F0D6DB}
+
+/* TICKER / MARQUEE */
+.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap}
+.track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.ticker:hover .track,.chips:hover .track{animation-play-state:paused}
+.ticker span{flex:none;padding:13px 26px;font-weight:700;font-size:15px;border-right:1px solid rgba(255,255,255,.25)}
+.ticker span em{font-style:normal;color:#FFD3A1;font-family:var(--fm);font-size:13px;margin-right:8px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.chips{overflow:hidden;padding:16px 0;background:var(--ink)}
+.chips .track{gap:10px;animation-duration:55s;animation-direction:reverse;padding-right:10px}
+.chip{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:999px;background:linear-gradient(90deg,#3A1418,#2A1215);border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:15px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+
+/* SECTIONS */
+.band{padding:clamp(54px,7vw,90px) 0;position:relative;overflow:hidden}
+.dark2{background:radial-gradient(900px 500px at 90% 0%,rgba(200,16,46,.35),transparent 60%),var(--ink);color:#F6E9EB}
+.redb{background:radial-gradient(800px 500px at 10% 0%,#E0233F,transparent 60%),linear-gradient(135deg,var(--red3),var(--red));color:#fff}
+.sand{background:var(--sand)}
+.sh{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:end;margin-bottom:28px;position:relative}
+.sh .no{position:absolute;right:0;top:-46px;font-family:var(--fd);font-weight:900;font-size:clamp(90px,13vw,190px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(200,16,46,.14);pointer-events:none;z-index:0}
+.dark2 .sh .no,.redb .sh .no,.risks .sh .no{-webkit-text-stroke:2px rgba(255,255,255,.1)}
+.eye{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.eye:before{content:"";width:22px;height:2px;background:currentColor}
+.dark2 .eye,.risks .eye{color:var(--rose)}.redb .eye{color:#FFD3DA}
+.sh h2{font-size:clamp(30px,3.9vw,54px);font-weight:800;margin-top:10px;position:relative;z-index:1}
+.sh h2 em{font-style:normal;color:var(--red)}
+.dark2 .sh h2 em,.risks .sh h2 em{color:var(--hot)}.redb .sh h2 em{color:#FFD3A1}
+.sh p{font-size:18px;color:var(--muted);position:relative;z-index:1}
+.dark2 .sh p{color:#CDB7BC}.redb .sh p{color:#FFE1E6}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 50px rgba(122,10,28,.12)}
+.dark2 .card{background:linear-gradient(160deg,#25100F,#1B0B0C);border-color:rgba(255,255,255,.1);color:#F6E9EB}
+.dark2 .card:hover{box-shadow:0 22px 50px rgba(255,77,106,.15)}
+.card.glow:before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,77,106,.18),transparent 60%);opacity:0;transition:.3s;pointer-events:none}
+.card.glow:hover:before{opacity:1}
+.card h3{font-size:clamp(18px,1.6vw,22px);font-weight:700;margin-bottom:8px}
+.card p{font-size:16.5px;color:var(--muted)}
+.dark2 .card p{color:#CDB7BC}
+.card.red{background:linear-gradient(145deg,var(--red),#E0233F);color:#fff;border-color:var(--red)}
+.stat .v{font-family:var(--fd);font-size:clamp(28px,2.8vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--red)}
+.dark2 .stat .v,.card.red .v{color:#fff}
+.stat .v small{font-family:var(--fb);font-size:15px;font-weight:700;color:var(--muted);margin-left:4px}
+.card.red .v small,.dark2 .stat .v small{color:#FFD3DA}
+.stat .l{font-size:15.5px;color:var(--muted);margin-top:6px}
+.card.red .l{color:#FFE1E6}.dark2 .stat .l{color:#CDB7BC}
+.tag{display:inline-block;font-family:var(--fm);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--blush);color:var(--red)}
+.tag.a{background:#FFF1D6;color:#9A5B00}.tag.k{background:var(--ink);color:#fff}.tag.w{background:rgba(255,255,255,.16);color:#fff}
+.src{font-size:13.5px;color:var(--muted);margin-top:14px;opacity:.85}
+.dark2 .src{color:#A9939A}.redb .src{color:#FFD3DA}
+
+/* ANSWER */
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;position:relative;z-index:5}
+.q{background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 20px 50px rgba(20,7,9,.14);border-top:5px solid var(--red);transition:.35s}
+.q:hover{transform:translateY(-6px)}
+.q .n{font-family:var(--fd);font-weight:900;font-size:44px;color:var(--red);line-height:1}
+.q h3{font-size:21px;margin:10px 0 8px}
+.q p{font-size:16.5px;color:var(--muted)}
+.q .big{font-family:var(--fd);font-size:19px;font-weight:800;margin-top:12px;display:inline-block;background:var(--blush);color:var(--red);padding:6px 12px;border-radius:999px}
+
+/* IMAGE CARDS */
+.ic{padding:0}
+.ic .im{height:190px;overflow:hidden;position:relative}
+.ic .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ic:hover .im img{transform:scale(1.08)}
+.ic .im .tag{position:absolute;top:14px;left:14px}
+.ic .bd{padding:18px 20px 20px}
+
+/* CHARTS & CALC */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--fb);font-size:12.5px;fill:#6B5A5E}
+.dark2 .chart text{fill:#BFA9AE}
+.chart .ax{stroke:#EADFD8}.dark2 .chart .ax{stroke:rgba(255,255,255,.09)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:8px}
+.dark2 .legend{color:#CDB7BC}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ctl{margin-bottom:14px}
+.ctl label{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:6px}
+.ctl label span{color:var(--red);font-family:var(--fm)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--red) var(--p,50%),#EADFD8 var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--red);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--red)}
+#im{background:linear-gradient(90deg,#FFD3A1 var(--p,50%),rgba(255,255,255,.25) var(--p,50%))}
+#im::-webkit-slider-thumb{border-color:#FFD3A1}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out div{background:var(--cream);border-radius:16px;padding:12px 14px;border:1px solid var(--line)}
+.out b{display:block;font-family:var(--fd);font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.out span{font-size:13.5px;color:var(--muted);font-weight:600}
+.out .hl{background:var(--ink);border-color:var(--ink);color:#fff}.out .hl span{color:#CDB7BC}.out .hl b{color:var(--rose)}
+.out.w div{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}.out.w span{color:#FFE1E6}
+
+/* INSIGHTS */
+.ins{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;padding:16px}
+.ins img{width:110px;height:110px;border-radius:16px;object-fit:cover}
+.ins h3{font-size:18px;margin:6px 0 4px}
+.ins p{font-size:16px}
+
+/* CONSTRAINTS */
+.cgrp{margin-top:26px}
+.cgrp:first-of-type{margin-top:0}
+.cgh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.cgh h3{font-size:20px}
+.cgh span{font-family:var(--fm);font-size:12.5px;font-weight:700;color:#fff;background:var(--ink);padding:5px 10px;border-radius:999px}
+.cgh:after{content:"";flex:1;height:2px;background:var(--line)}
+.cn{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:.35s}
+.cn:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(122,10,28,.12)}
+.cn-h{display:flex;justify-content:space-between;align-items:center}
+.cn-id{font-family:var(--fd);font-weight:800;font-size:15px;color:var(--red)}
+.sev{font-family:var(--fm);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;letter-spacing:.04em}
+.sev.hi{background:var(--red);color:#fff}.sev.md{background:#FFF1D6;color:#9A5B00}
+.cn h4{font-family:var(--fd);font-size:17px;line-height:1.25;color:var(--ink);min-height:64px}
+.lbl{display:block;font-family:var(--fm);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.cn-b p{font-size:15.5px;color:#3A2A2E}
+.cn-r{background:var(--blush);border-radius:12px;padding:12px 14px;margin-top:auto}
+.cn-r .lbl{color:var(--red)}
+.cn-r p{font-size:15.5px;color:var(--ink);font-weight:500}
+.by{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--red2)}
+
+/* PRODUCTION & GTM */
+.sku{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sku .card{border-top:5px solid var(--tc)}
+.sku ul{list-style:none;margin-top:10px;display:grid;gap:7px}
+.sku li{font-size:15.5px;color:#3A2A2E;padding-left:18px;position:relative}
+.sku li:before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:2px;background:var(--tc)}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kv div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kv b{display:block;font-family:var(--fd);font-size:24px;color:var(--red)}
+.kv span{font-size:14.5px;color:var(--muted)}
+.quote{background:var(--ink);color:#fff;border-radius:var(--r);padding:28px 30px;position:relative;overflow:hidden}
+.quote:before{content:"\201C";position:absolute;right:20px;top:-30px;font-family:Georgia,serif;font-size:220px;color:rgba(255,77,106,.18)}
+.quote p{font-size:clamp(18px,1.7vw,23px);line-height:1.5;color:#F6E9EB;position:relative}
+.quote p b{color:var(--hot)}
+.phase3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gp{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative}
+.gp .w{font-family:var(--fm);font-size:12.5px;font-weight:700;color:var(--red)}
+.gp h3{font-size:20px;margin:4px 0 10px}
+.gp dl{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:15px}
+.gp dt{font-weight:800;color:var(--ink)}.gp dd{color:var(--muted)}
+.funnel{display:flex;flex-direction:column;gap:8px;align-items:center}
+.fn{height:56px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;color:#fff;font-weight:700;font-size:15px;transform:scaleX(.2);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.funnel.in .fn{transform:none;opacity:1}
+.fn b{font-family:var(--fd);font-size:19px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.role{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.role h4{font-family:var(--fd);font-size:15px}
+.role p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.role .hc{display:flex;gap:6px;margin-top:8px}
+.role .hc span{font-family:var(--fm);font-size:12px;font-weight:700;background:var(--blush);color:var(--red);border-radius:999px;padding:3px 8px}
+.ns{background:linear-gradient(135deg,var(--red),var(--hot));color:#fff;border-radius:var(--r);padding:22px}
+.ns h3{font-size:22px;margin:6px 0}
+.ns p{color:#FFE1E6}
+.met{display:grid;grid-template-columns:1fr auto;gap:8px 14px;margin-top:14px;font-size:15px}
+.met span:nth-child(odd){color:var(--ink);font-weight:600}
+.met span:nth-child(even){font-family:var(--fm);font-weight:700;color:var(--red);text-align:right}
+.scn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.sc3{border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.sc3.base{background:linear-gradient(145deg,var(--red),#E0233F);border:none}
+.sc3 .k{font-family:var(--fm);font-size:12.5px;font-weight:700;color:#FFD3A1}
+.sc3 b{display:block;font-family:var(--fd);font-size:30px;color:#fff;margin:6px 0 2px}
+.sc3 p{font-size:14.5px;color:#E2CDD1}
+.tbl small{color:var(--muted);font-size:12.5px;font-weight:600}
+
+/* TABLE */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th{background:var(--ink);color:#fff;text-align:left;font-family:var(--fm);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:14px 12px;font-weight:700}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink)}
+.tbl tr:hover td{background:#FFF8F8}
+.tbl td.c,.tbl th.c{text-align:center}
+.tbl tr.win td{background:var(--blush)}
+.tbl .opt{display:flex;align-items:center;gap:12px;font-weight:700}
+.tbl .opt img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}
+.sc{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid var(--red);vertical-align:-3px}
+.sc.f{background:var(--red)}.sc.h{background:linear-gradient(90deg,var(--red) 50%,#fff 50%)}.sc.n{border-color:#D8CCCF}
+.vd{font-family:var(--fm);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.vd.y{background:var(--red);color:#fff}.vd.n{background:#EFE7E3;color:#6B5A5E}.vd.l{background:#FFF1D6;color:#9A5B00}
+
+/* TIERS */
+.tier{padding:0;color:#fff;border:none;display:flex;flex-direction:column}
+.tier .im{height:220px;overflow:hidden;position:relative}
+.tier .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.tier:hover .im img{transform:scale(1.07)}
+.tier .im:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--tc),transparent 70%)}
+.tier .bd{padding:4px 22px 22px;background:var(--tc);flex:1}
+.tier .k{font-family:var(--fm);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.tier h3{font-size:24px;margin:6px 0 8px}
+.tier p{color:rgba(255,255,255,.85);font-size:16px}
+.tier .st{display:flex;gap:22px;margin-top:14px}
+.tier .st div{font-size:13.5px;opacity:.85}
+.tier .st b{display:block;font-family:var(--fd);font-size:28px}
+.ladder{align-items:end}
+.ladder .tier:nth-child(1){--tc:#4A4A50;margin-top:60px}
+.ladder .tier:nth-child(2){--tc:#A30D25;margin-top:30px}
+.ladder .tier:nth-child(3){--tc:#1B0B0C}
+.glass{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.2)!important;color:#fff}
+.glass .v{color:#fff!important}.glass .l{color:#FFE1E6!important}
+
+/* FLOW */
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;position:relative;margin-top:10px}
+.flow:before{content:"";position:absolute;top:52px;left:6%;right:6%;height:3px;background:repeating-linear-gradient(90deg,#fff 0 10px,transparent 10px 18px);background-size:36px 3px;opacity:.6;animation:flowx 1s linear infinite}
+@keyframes flowx{to{background-position:36px 0}}
+.fs{text-align:center;position:relative;z-index:1}
+.fs .c{width:104px;height:104px;border-radius:50%;margin:0 auto 10px;overflow:hidden;border:4px solid rgba(255,255,255,.85);box-shadow:0 10px 26px rgba(0,0,0,.3);transition:.35s;position:relative}
+.fs .c img{width:100%;height:100%;object-fit:cover}
+.fs .c b{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-family:var(--fd);font-size:13px}
+.fs:hover .c{transform:scale(1.08) rotate(-3deg)}
+.fs h4{font-family:var(--fd);font-size:15.5px}
+.fs p{font-size:14px;color:#FFE1E6}
+.fs.own .c{border-color:#FFD3A1}
+
+/* DONUT, MOAT, REACH */
+.donutw{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center}
+.dleg{display:grid;gap:6px;margin-top:10px;font-size:14px;font-weight:700}
+.dleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.moat{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:56px 1fr 150px;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);transition:.3s}
+.layer:hover{transform:translateX(8px);border-color:var(--red)}
+.layer .k{font-family:var(--fd);font-weight:900;font-size:20px;color:#fff;background:linear-gradient(145deg,var(--red),var(--hot));width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.layer h4{font-family:var(--fd);font-size:15.5px;margin-bottom:2px}
+.layer p{font-size:15px;color:var(--muted)}
+.layer .tm{font-size:13px;color:var(--muted);font-weight:600}
+.layer .tm b{display:block;font-family:var(--fd);font-size:17px;color:var(--ink)}
+.bar{height:8px;border-radius:99px;background:#EFE7E3;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--hot));border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.reach{display:flex;flex-direction:column;gap:12px}
+.reach>div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;font-size:16px;color:var(--muted)}
+.reach .e{width:44px;height:44px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:15px}
+.reach b{font-family:var(--fd);font-size:15px;display:block;color:var(--ink)}
+
+/* REALITY */
+.rcw{display:grid;gap:10px}
+.rc{display:grid;grid-template-columns:270px 90px 1fr;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;transition:.3s}
+.rc:hover{border-color:var(--red);transform:translateX(6px)}
+.rc h4{font-family:var(--fd);font-size:16.5px}
+.rc p{font-size:16px;color:var(--muted)}
+.light{display:flex;gap:6px}.light i{width:16px;height:16px;border-radius:50%;background:#E5DBD6}
+.light.a i:nth-child(2){background:var(--amber);box-shadow:0 0 12px var(--amber)}.light.r i:nth-child(1){background:var(--red);box-shadow:0 0 12px var(--red)}.light.g i:nth-child(3){background:var(--mint);box-shadow:0 0 12px var(--mint)}
+
+/* RISKS */
+.risks{background:linear-gradient(180deg,rgba(20,7,9,.88),rgba(20,7,9,.96)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Sunset_with_Power_Lines_%2826993470630%29.jpg/960px-Sunset_with_Power_Lines_%2826993470630%29.jpg') center/cover fixed;color:#F6E9EB}
+.risks .sh h2{color:#fff}
+.risk{padding:0;background:rgba(27,11,12,.85);border-color:rgba(255,255,255,.12);color:#fff}
+.risk .hd{padding:20px 22px;background:linear-gradient(135deg,var(--red),#E0233F);display:flex;gap:14px;align-items:center}
+.risk .hd .n{font-family:var(--fd);font-weight:900;font-size:40px;line-height:1;color:#FFD3A1}
+.risk .hd h3{font-size:19px;margin:0;color:#fff}
+.risk .bd{padding:18px 22px 22px;display:grid;gap:12px}
+.risk .row{font-size:15.5px;color:#E2CDD1}
+.risk .row b{font-family:var(--fm);font-size:12px;letter-spacing:.1em;color:var(--rose);display:block;margin-bottom:2px}
+.meter{display:flex;gap:4px}.meter i{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.12)}.meter i.on{background:linear-gradient(90deg,var(--hot),#FFB36B)}
+
+/* SCALE */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);border-radius:var(--r);margin-bottom:16px}
+.ph{padding:22px 22px 22px 34px;color:#fff;position:relative}
+.ph:nth-child(1){background:#4A4A50;border-radius:var(--r) 0 0 var(--r);padding-left:22px}.ph:nth-child(2){background:var(--red)}.ph:nth-child(3){background:var(--ink);border-radius:0 var(--r) var(--r) 0}
+.ph .y{font-family:var(--fm);font-size:13px;color:#FFD3A1;font-weight:700}
+.ph h3{font-size:21px;margin:6px 0}
+.ph p{font-size:16px;color:rgba(255,255,255,.85)}
+.ph:not(:last-child):after{content:"";position:absolute;right:-16px;top:50%;width:32px;height:32px;background:inherit;transform:translateY(-50%) rotate(45deg);z-index:2;border-radius:4px}
+.idea .bd{display:flex;flex-direction:column;gap:6px}
+.idea h3{margin:0}
+.idea .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.idea .m span{font-size:13px;font-weight:700;background:var(--blush);border-radius:999px;padding:4px 10px;color:var(--red)}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:12px}
+.list div{font-size:15.5px;color:var(--muted);padding-left:30px;position:relative}
+.list div:before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;background:linear-gradient(145deg,var(--red),var(--hot));color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.list b{color:var(--ink)}
+
+/* GATES */
+.gates{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.gates:before{content:"";position:absolute;top:28px;left:3%;right:3%;height:4px;border-radius:99px;background:rgba(255,255,255,.2)}
+.gates .fill{position:absolute;top:28px;left:3%;height:4px;border-radius:99px;background:#FFD3A1;width:0;transition:width 2.2s ease}
+.gates.in .fill{width:94%}
+.gate{position:relative;padding-top:60px}
+.gate .dot{position:absolute;top:14px;left:0;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-family:var(--fd);font-weight:900;font-size:14px;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.gate .w{font-family:var(--fm);font-size:13px;font-weight:700;color:#FFD3A1}
+.gate h3{font-size:21px;margin:4px 0 10px;color:#fff}
+.gate li{font-size:15.5px;color:#FFE1E6;margin:0 0 6px 18px}
+.gate .k{margin-top:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 12px;font-size:15px;color:#fff}
+.gate .k b{color:#FFD3A1;font-family:var(--fm);font-size:12.5px;margin-right:4px}
+
+/* APPENDIX */
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:18px 22px;font-family:var(--fd);font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:26px;color:var(--red);transition:.3s}
+details[open] summary:after{transform:rotate(45deg)}
+details .in2{padding:0 22px 22px}
+.mono{font-family:var(--fm);font-size:14px;line-height:1.95;color:var(--ink)}
+
+/* FOOTER */
+footer{background:var(--ink);color:#BFA9AE;padding:50px 0 30px;font-size:14.5px}
+footer h4{font-family:var(--fd);color:#fff;font-size:16px;margin-bottom:12px}
+footer ol{columns:3;column-gap:30px;padding-left:20px}
+footer li{margin-bottom:5px;break-inside:avoid}
+footer a{color:#FFB3BF;text-decoration:none}footer a:hover{text-decoration:underline}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rl{opacity:0;transform:translateX(-40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rs{opacity:0;transform:scale(.92);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in,.rl.in,.rs.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+.draw{stroke-dasharray:2400;stroke-dashoffset:2400;transition:stroke-dashoffset 2.2s ease}
+.in .draw{stroke-dashoffset:0}
+.grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.in .grow{transform:none}
+.growx{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.in .growx{transform:none}
+.arc{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.rl,.rs{opacity:1;transform:none}.draw{stroke-dashoffset:0}.grow,.growx{transform:none}.hero h1 .ln>span{transform:none}}
+@media (max-width:1100px){.sku,.phase3,.team{grid-template-columns:1fr 1fr}.kv{grid-template-columns:1fr 1fr}.g5{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(4,1fr)}.flow:before{display:none}.gates{grid-template-columns:repeat(2,1fr)}.gates:before,.gates .fill{display:none}.rc{grid-template-columns:1fr 90px}.rc p{grid-column:1/-1}footer ol{columns:2}.donutw{grid-template-columns:1fr}.donutw>div:first-child{max-width:300px}}
+@media (max-width:780px){body{font-size:16.5px}.sku,.phase3,.team,.kv,.scn{grid-template-columns:1fr}.hero .wrap,.g2,.g3,.qa,.sh,.phases,.list{grid-template-columns:1fr}.visual{height:380px}.hstats,.g4,.g5{grid-template-columns:1fr 1fr}.ladder .tier{margin-top:0!important}.flow{grid-template-columns:repeat(2,1fr)}.gates{grid-template-columns:1fr}.rc{grid-template-columns:1fr}.layer{grid-template-columns:48px 1fr}.layer .tm{grid-column:2}.ph:after{display:none}.ph{border-radius:0!important;padding-left:22px}footer ol{columns:1}.qa{margin-top:20px}.ins{grid-template-columns:80px 1fr}.ins img{width:80px;height:80px}.brand span{display:none}}
+/* ===== SUBPAGES (shared) ===== */
+.nav .home{font-size:13px;font-weight:700;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);margin-left:8px;white-space:nowrap}
+.nav .home:hover{background:var(--red)}
+.brand img{width:26px;height:26px;border-radius:7px;background:#fff;padding:2px}
+.phero{position:relative;color:#fff;background:var(--ink);overflow:hidden;padding:130px 0 60px}
+.phero:before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 12% 0%,rgba(200,16,46,.8),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(255,77,106,.25),transparent 60%);z-index:1}
+.phero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;filter:saturate(.6);animation:kb 30s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.15)}}
+.phero .wrap{position:relative;z-index:2}
+.phero h1{font-size:clamp(34px,4.6vw,66px);font-weight:900;margin:16px 0 14px;max-width:1000px}
+.phero .sub{font-size:clamp(17px,1.5vw,21px);color:#F3DDE1;max-width:860px}
+.phero .sub b{color:#fff}
+.crumb{font-family:var(--fm);font-size:12.5px;color:var(--rose);letter-spacing:.08em;text-transform:uppercase}
+.crumb a{color:#fff;text-decoration:none}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.toc a{font-size:14px;font-weight:700;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
+.toc a:hover{background:var(--red);border-color:var(--red)}
+.tldr{background:#fff;border-left:6px solid var(--red);border-radius:16px;padding:18px 22px;box-shadow:0 14px 40px rgba(20,7,9,.08);font-size:17px}
+.tldr b{color:var(--red)}
+.dark2 .tldr{background:rgba(255,255,255,.06);color:#F6E9EB}
+.jar{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.jg{background:var(--blush);border-radius:14px;padding:12px 14px;font-size:15px;color:#3A2A2E}
+.jg b{display:block;font-family:var(--fd);font-size:14px;color:var(--red);margin-bottom:2px}
+.dark2 .jg{background:rgba(255,255,255,.07);color:#E2CDD1}
+.dark2 .jg b{color:var(--rose)}
+.pflow{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;counter-reset:st}
+.pf{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;position:relative;transition:.35s}
+.pf:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:0 18px 40px rgba(122,10,28,.1)}
+.pf .ix{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--red),var(--hot));color:#fff;display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:15px}
+.pf h4{font-family:var(--fd);font-size:14.5px;margin:10px 0 4px;line-height:1.25}
+.pf p{font-size:13.8px;color:var(--muted);line-height:1.45}
+.pf .lk{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--red2);background:var(--blush);border-radius:8px;padding:5px 8px}
+.pf:not(:last-child):after{content:"";position:absolute;right:-9px;top:24px;width:8px;height:8px;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:rotate(45deg)}
+.lev{display:grid;grid-template-columns:44px 1.3fr 2fr 110px 110px 120px;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:.3s}
+.lev:hover{border-color:var(--red);transform:translateX(6px)}
+.lev.hd{background:var(--ink);color:#fff;font-family:var(--fm);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:none;padding:12px 16px}
+.lev.hd:hover{transform:none}
+.lev .k{font-family:var(--fd);font-weight:900;color:#fff;background:linear-gradient(145deg,var(--red),var(--hot));border-radius:12px;width:44px;height:44px;display:grid;place-items:center;font-size:15px}
+.lev h4{font-family:var(--fd);font-size:15px;line-height:1.25}
+.lev p{font-size:14.5px;color:var(--muted)}
+.lev .m{font-family:var(--fd);font-weight:800;font-size:17px;color:var(--red)}
+.lev .m small{display:block;font-family:var(--fb);font-size:12px;color:var(--muted);font-weight:600}
+.lev .cf{font-size:12px;font-weight:700;border-radius:99px;padding:4px 9px;text-align:center}
+.cf.h{background:#DDF5EC;color:#0E7A57}.cf.m{background:#FFF1D6;color:#9A5B00}.cf.l{background:#EFE7E3;color:#6B5A5E}
+.levs{display:grid;gap:8px}
+.ctype{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ct{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.35s}
+.ct:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(122,10,28,.12)}
+.ct .top{padding:18px 20px;background:var(--tc,var(--ink));color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ct .top h3{font-size:26px}
+.ct .top span{font-size:13px;opacity:.85;display:block;margin-top:2px;font-family:var(--fb);font-weight:600;letter-spacing:0}
+.ct .bd{padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ct .bd p{font-size:15.5px;color:#3A2A2E}
+.ct .bd p b{color:var(--ink)}
+.meters{display:grid;gap:6px}
+.mtr{display:grid;grid-template-columns:96px 1fr 48px;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.mtr .bar{margin:0}
+.mtr em{font-style:normal;font-family:var(--fm);font-size:12px;color:var(--ink);text-align:right}
+.status{font-family:var(--fm);font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:99px;white-space:nowrap;background:rgba(255,255,255,.16)}
+.status.y{background:#DDF5EC;color:#0E7A57}.status.n{background:#FFD3A1;color:#7A3D00}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dlb{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px;transition:.3s}
+.dlb:hover{border-color:var(--red);transform:translateY(-3px)}
+.dlb i{font-style:normal;font-family:var(--fm);font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:4px 6px}
+.dlb small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.dark2 .dlb{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#fff}
+.dark2 .dlb small{color:#CDB7BC}
+.wf text{font-size:12px}
+.note{font-size:14px;color:var(--muted);background:var(--sand);border-radius:12px;padding:10px 14px;margin-top:12px}
+.note b{color:var(--ink)}
+.dark2 .note{background:rgba(255,255,255,.06);color:#CDB7BC}
+.dark2 .note b{color:#fff}
+.mini{width:100%;border-collapse:collapse;font-size:15px}
+.mini th{font-family:var(--fm);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line)}
+.mini td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.mini td.r,.mini th.r{text-align:right;font-variant-numeric:tabular-nums}
+.mini tr.t td{font-weight:800;border-top:2px solid var(--ink)}
+.mini tr.hl td{background:var(--blush)}
+.dark2 .mini th{color:#CDB7BC;border-color:rgba(255,255,255,.15)}
+.dark2 .mini td{border-color:rgba(255,255,255,.09)}
+.stage{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.sg{border-radius:14px;padding:12px 10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);position:relative}
+.sg .w{font-family:var(--fm);font-size:11.5px;color:#FFD3A1;font-weight:700}
+.sg h4{font-family:var(--fd);font-size:14px;margin:4px 0;color:#fff}
+.sg p{font-size:13px;color:#E2CDD1;line-height:1.4}
+.sg .t{margin-top:6px;font-size:11.5px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:3px 6px;display:inline-block}
+.acct{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ac{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;border-top:4px solid var(--tc,var(--red))}
+.ac h4{font-family:var(--fd);font-size:16px}
+.ac .s{font-size:13px;color:var(--muted);font-weight:600;margin:2px 0 8px}
+.ac ul{list-style:none;display:grid;gap:5px}
+.ac li{font-size:14.5px;color:#3A2A2E;padding-left:14px;position:relative}
+.ac li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:2px;background:var(--tc,var(--red))}
+form.inq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:13.5px;font-weight:700;color:var(--ink)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:15.5px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);transition:.2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.12)}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:var(--sand);border-radius:99px;padding:7px 12px;cursor:pointer}
+.chk input{accent-color:var(--red)}
+.hide{position:absolute;left:-9999px}
+.qgrp{margin-top:20px}
+.qrow{display:grid;grid-template-columns:52px 1.4fr 1fr 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px;transition:.3s}
+.qrow:hover{border-color:var(--red)}
+.qrow .k{font-family:var(--fd);font-weight:900;font-size:16px;color:var(--red)}
+.qrow h4{font-family:var(--fd);font-size:15.5px;line-height:1.3}
+.qrow p{font-size:14.5px;color:var(--muted)}
+.qrow .lbl{margin-bottom:2px}
+.qrow.key{border:2px solid var(--red);background:var(--blush)}
+.qhd{display:grid;grid-template-columns:52px 1.4fr 1fr 1fr;gap:14px;padding:0 16px;font-family:var(--fm);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.dd{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ddc{position:relative;border-radius:var(--r);overflow:hidden;min-height:300px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;isolation:isolate;transition:.4s}
+.ddc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.ddc:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,7,9,.95) 20%,rgba(122,10,28,.35));z-index:-1}
+.ddc:hover{transform:translateY(-6px)}
+.ddc:hover img{transform:scale(1.08)}
+.ddc .w{font-family:var(--fm);font-size:12px;color:#FFD3A1;font-weight:700;letter-spacing:.08em}
+.ddc h3{font-size:22px;margin:6px 0}
+.ddc p{font-size:15px;color:#F0D6DB}
+.ddc .go{margin-top:12px;font-weight:800;font-size:14px;color:#fff;display:inline-flex;gap:6px}
+.tof{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.tof>div{padding:16px 18px}
+.tof>div:first-child{border-right:1px solid var(--line)}
+.tof h4{font-family:var(--fd);font-size:16px;margin-bottom:6px}
+.tof p{font-size:15px;color:var(--muted)}
+.tof .gv{background:#FFF8F8}
+.tof .gv .lbl{color:var(--red)}
+.tof .gt .lbl{color:#0E7A57}
+@media print{.nav,.prog,.toc,.dl,form{display:none!important}.phero{padding-top:30px}.band{padding:24px 0}.rv,.rl,.rs{opacity:1!important;transform:none!important}}
+@media(max-width:1100px){.pflow{grid-template-columns:repeat(4,1fr)}.pf:nth-child(4n):after{display:none}.ctype,.acct,.dd{grid-template-columns:1fr 1fr}.stage{grid-template-columns:repeat(3,1fr)}.lev{grid-template-columns:44px 1fr 100px 100px}.lev p{grid-column:2/-1}.lev .cf{grid-column:4}.lev.hd{display:none}.pstats{grid-template-columns:1fr 1fr}.qrow,.qhd{grid-template-columns:44px 1fr 1fr}.qrow>div:last-child{grid-column:2/-1}.qhd{display:none}}
+@media(max-width:720px){.pflow,.ctype,.acct,.dd,.tof,form.inq{grid-template-columns:1fr}.pf:after{display:none}.stage{grid-template-columns:1fr 1fr}.lev{grid-template-columns:44px 1fr}.lev>*{grid-column:2}.lev .k{grid-column:1;grid-row:1/4}.qrow{grid-template-columns:1fr}.qrow>div{grid-column:1!important}.tof>div:first-child{border-right:none;border-bottom:1px solid var(--line)}.phero{padding-top:110px}}
+
+.quote.noq:before{display:none}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav class="nav">
+  <a class="brand" href="#top"><img src="assets/favicon.png" alt="">Mittalu <span>Grid</span></a>
+  <div class="links" id="links">
+    <a href="#today"><i>01</i>Position</a><a href="#constraints"><i>02</i>Constraints</a><a href="#options"><i>03</i>Options</a><a href="#line"><i>04</i>Recommendation</a><a href="#win"><i>05</i>Customers</a><a href="#production"><i>06</i>Production</a><a href="#gtm"><i>07</i>GTM &amp; sales</a><a href="#numbers"><i>08</i>Financials</a><a href="#reality"><i>09</i>Targets</a><a href="#tradeoffs"><i>10</i>Trade-offs</a><a href="#scale"><i>11</i>Growth</a><a href="#plan"><i>12</i>Roadmap</a><a href="#questions"><i>13</i>Questions</a><a href="#appendix"><i>14</i>Appendix</a><a href="#deep"><i>+</i>Deep dives</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Founder's Office · Growth &amp; Strategy case · Dec 2026</span>
+      <h1><span class="ln"><span>Forward integration into</span></span><span class="ln"><span class="grad">grid-grade conductors.</span></span></h1>
+      <p class="sub">Recommendation: commit five years to <b>high-performance overhead conductors (AL59/AAAC and HTLS)</b>, building on the existing AAC/AAAC/ACSR line at Bapi, Dausa and made from <b>our own alloy rod</b>, for India's transmission build-out and multilateral-funded export grids.</p>
+      <div class="ctas"><a class="btn p" href="#line">View the recommendation →</a><a class="btn g" href="#gtm">View GTM and sales plan</a><a class="btn g" href="#questions">Clarifying questions</a></div>
+      <div class="hstats">
+        <div class="hs"><div class="v num"><span data-count="3000">0</span><small>MT/mo</small></div><div class="l">Rod by Year 3 · 70% use</div></div>
+        <div class="hs"><div class="v num"><span data-count="1350">0</span><small>MT/mo</small></div><div class="l">Captive into conductors</div></div>
+        <div class="hs"><div class="v num">~<span data-count="9.6" data-dec="1">0</span><small>%</small></div><div class="l">Gross profit on the line</div></div>
+        <div class="hs"><div class="v num">₹<span data-count="105">0</span><small>cr</small></div><div class="l">Group GP, from ₹21 cr today</div></div>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="vcard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/ACSR_and_ACCC.JPG/960px-ACSR_and_ACCC.JPG" alt="ACSR and ACCC conductor cross-sections"><div class="cap"><b>From commodity rod to engineered conductor</b>ACSR (left) vs composite-core HTLS (right)</div></div>
+      <div class="toast t1"><span class="ic"></span><div>Group gross profit<b>₹21 → ₹105 cr</b></div></div>
+      <div class="toast t2"><span class="ic"></span><div>Transmission plan to 2032<b>1,91,474 ckm</b></div></div>
+      <div class="toast t3"><span class="ic"></span><div>Export share, Year 3<b>25% of tonnes</b></div></div>
+      <div class="toast t4"><span class="ic"></span><div>Lead over new entrants<b>2–3 years</b></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker"><div class="track" id="tk">
+  <span><em>LME AL CASH</em>$2,980/t · 9 Dec</span><span><em>LME CU CASH</em>$12,195/t · 9 Dec</span><span><em>NALCO ROD</em>₹332.65–337/kg · 3 Dec</span><span><em>2026 LME PEAK</em>$3,787.5/t · Jun</span><span><em>APAR CONDUCTOR</em>₹53,418 EBITDA/MT · Q1 FY27</span><span><em>US SEC 232</em>50% on full value</span><span><em>CBAM CERT</em>€82.32/tCO₂ · Q3 2026</span><span><em>AL59 ROD PREMIUM</em>+₹9,000/MT</span>
+</div></div>
+
+<section class="band" style="padding-top:0;padding-bottom:20px">
+  <div class="wrap">
+    <div class="qa">
+      <div class="q rv"><span class="n">01</span><h3>Which line should we build?</h3><p>High-performance overhead conductors: AL59/AAAC and HTLS. Plain ACSR, already made at Bapi, capped at ~35% of volume.</p><span class="big">Premium conductors</span></div>
+      <div class="q rv d1"><span class="n">02</span><h3>How do we win and protect it?</h3><p>Sell to creditworthy buyers: developers, PGCIL EPCs, transcos, ADB/World Bank-funded grids. Defend with five entry barriers.</p><span class="big">LC-backed · 25% export</span></div>
+      <div class="q rv d2"><span class="n">03</span><h3>Do the numbers work?</h3><p>Yes, once premium products exceed ~45% of volume. ₹721 cr line revenue in Year 3; group revenue ~₹1,500 cr by Year 5.</p><span class="big">₹235–340 cr investment</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TODAY -->
+<section class="band" id="today" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">01</span><div><span class="eye">Current position</span><h2>Current output earns about <em>₹10,000 per tonne.</em></h2></div><p>Estimated from public price lists. Realisation assumed ~₹330/kg (NALCO rods, 3 Dec 2026: ₹332.65–337/kg). 3% GP is the case figure.</p></div>
+    <div class="grid g4">
+      <div class="card stat glow rv"><div class="v num">₹713–901<small>cr/yr</small></div><div class="l">Revenue at 21,600 MT/yr (Dec-26 to Apr-26 prices)</div></div>
+      <div class="card stat glow rv d1"><div class="v num">~94<small>%</small></div><div class="l">Metal share of cost: ~₹670–850 cr/yr (assumed)</div></div>
+      <div class="card stat glow rv d2"><div class="v num">₹10–12.5k<small>/MT</small></div><div class="l">Gross profit per tonne at 3%</div></div>
+      <div class="card red stat rv d3"><div class="v num">₹21–27<small>cr/yr</small></div><div class="l">Total gross profit. One bad month of stock can erase ₹15 cr.</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card rv">
+        <span class="tag">2026 price swing</span>
+        <h3 style="margin-top:10px">Aluminium moved 26% peak to trough in 2026</h3>
+        <p>LME 3-month aluminium vs Indian EC rod list prices, Dec 2025 to Dec 2026.</p>
+        <svg class="chart" id="chPrice" viewBox="0 0 620 270"></svg>
+        <div class="legend"><span><i style="background:var(--red)"></i>LME 3M ($/t, left)</span><span><i style="background:var(--ink)"></i>Indian EC rod (₹/kg, right)</span></div>
+        <div class="src">Reuters/Zawya, Brecorder, SMM, AlCircle, PrimeXBT; NALCO, Hindalco circulars; Nexizo, Aluminium Magazine. Mixed producers: indicative.</div>
+      </div>
+      <div class="card rv d1" style="background:linear-gradient(160deg,#fff,#FFF4F4)">
+        <span class="tag k">Sensitivity model</span>
+        <h3 style="margin-top:10px">Impact of metal price moves on current earnings</h3>
+        <p style="margin-bottom:16px">Adjust the inputs to see how much gross profit one price move absorbs.</p>
+        <div class="grid g2" style="gap:18px">
+          <div>
+            <div class="ctl"><label>Rod price <span id="lp"></span></label><input type="range" id="ip" min="280" max="460" value="330"></div>
+            <div class="ctl"><label>Volume <span id="lv"></span></label><input type="range" id="iv" min="1000" max="3000" step="50" value="1800"></div>
+            <div class="ctl"><label>Gross profit <span id="lg"></span></label><input type="range" id="ig" min="1" max="10" step="0.5" value="3"></div>
+            <div class="ctl"><label>Unhedged stock <span id="ld"></span></label><input type="range" id="id" min="0" max="60" step="5" value="30"></div>
+            <div class="ctl"><label>Metal move <span id="ls"></span></label><input type="range" id="is" min="-30" max="30" value="-10"></div>
+          </div>
+          <div class="out">
+            <div><b id="oRm">0</b><span>₹ cr / month</span></div>
+            <div><b id="oRy">0</b><span>₹ cr / year</span></div>
+            <div><b id="oG">0</b><span>GP ₹ cr / yr</span></div>
+            <div><b id="oGt">0</b><span>GP ₹ / MT</span></div>
+            <div class="hl"><b id="oI">0</b><span>Stock hit ₹ cr</span></div>
+            <div class="hl"><b id="oP">0</b><span>Months of GP</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card ins rv"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Aluminum_ingots_at_Norwegian_Aluminium_Company.jpg/960px-Aluminum_ingots_at_Norwegian_Aluminium_Company.jpg" alt="Aluminium ingots"><div><span class="tag">Insight 1</span><h3>Earnings are driven by metal prices</h3><p>A 10% move on 30 days of stock equals ~3 months of gross profit.</p></div></div>
+      <div class="card ins rv d1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Cable_Drum_%28259330823%29.jpeg/960px-Cable_Drum_%28259330823%29.jpeg" alt="Cable drum"><div><span class="tag">Insight 2</span><h3>Thin margins, not distance, limit reach</h3><p>₹4,450/MT freight is 45% of rod GP but only 11% of AL59 GP.</p></div></div>
+      <div class="card ins rv d2"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Aluminium_melting_crucible_casting_process.jpg/960px-Aluminium_melting_crucible_casting_process.jpg" alt="Molten aluminium casting"><div><span class="tag a">Our inference</span><h3>EC rod cost favours primary producers</h3><p>Vedanta casts from molten metal. We should compete on alloy and specification.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="band dark2" id="deep">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="eye">Deep dives</span><h2>Four supporting documents, <em>one click away.</em></h2></div><p>Detail that supports this case without crowding it: the rod plant's costs, a conductor primer, the capex DPR with a live Excel model and the sales engine with a working enquiry form.</p></div>
+    <div class="dd">
+      <a class="ddc rv" href="operations.html"><img data-img="2/2d/Aluminum_ingots_at_Norwegian_Aluminium_Company.jpg" alt=""><span class="w">DEEP DIVE 1</span><h3>Rod operations</h3><p>Cost per tonne, process flow, six bottlenecks and levers that lift margin from 3% to 4–5%.</p><span class="go">Open →</span></a>
+      <a class="ddc rv d1" href="conductors.html"><img data-img="3/33/ACSR_and_ACCC.JPG" alt=""><span class="w">DEEP DIVE 2</span><h3>Conductor guide</h3><p>AAC, AAAC, ACSR, ACAR, AL59 and HTLS in plain words, with standards and approvals.</p><span class="go">Open →</span></a>
+      <a class="ddc rv d2" href="dpr.html"><img data-img="6/6d/Overhead_power_line_stringing_CA_2013.jpg" alt=""><span class="w">DEEP DIVE 3</span><h3>Capex DPR</h3><p>₹98–151 cr capex, 4-year payback, 16.1% IRR, sensitivities and a downloadable model.</p><span class="go">Open →</span></a>
+      <a class="ddc rv d3" href="sales-engine.html"><img data-img="8/8a/230kV_substation_busbars.jpg" alt=""><span class="w">DEEP DIVE 4</span><h3>Sales engine</h3><p>Target accounts, tender sources, lead motion, bid kit, budget and an enquiry form.</p><span class="go">Open →</span></a>
+    </div>
+  </div>
+</section>
+
+
+<div class="chips"><div class="track" id="ch">
+  <span class="chip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Aluminum_ingots_at_Norwegian_Aluminium_Company.jpg/960px-Aluminum_ingots_at_Norwegian_Aluminium_Company.jpg" alt="">Alloy rod</span>
+  <span class="chip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Sample_cross-section_of_high_tension_power_%28pylon%29_line.jpg/960px-Sample_cross-section_of_high_tension_power_%28pylon%29_line.jpg" alt="">ACSR</span>
+  <span class="chip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/ACSR_and_ACCC.JPG/960px-ACSR_and_ACCC.JPG" alt="">HTLS</span>
+  <span class="chip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Phase2_HVDC_Transmission_Line.jpg/960px-Phase2_HVDC_Transmission_Line.jpg" alt="">HVDC lines</span>
+  <span class="chip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Adani_solar_farms_BR_Hills_foothills_at_Kollegal_.jpeg/960px-Adani_solar_farms_BR_Hills_foothills_at_Kollegal_.jpeg" alt="">RE evacuation</span>
+  <span class="chip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Switchyard_of_electric_substation_750kV.png/960px-Switchyard_of_electric_substation_750kV.png" alt="">ISTS / TBCB</span>
+  <span class="chip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Overhead_Power_Line_worker.JPG/960px-Overhead_Power_Line_worker.JPG" alt="">Reconductoring</span>
+  <span class="chip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Container_Ship.jpg/960px-Container_Ship.jpg" alt="">Exports</span>
+  <span class="chip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/DillingenAluminiumSchrott.jpg/960px-DillingenAluminiumSchrott.jpg" alt="">Scrap loop</span>
+</div></div>
+
+<!-- CONSTRAINTS -->
+<section class="band" id="constraints">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">02</span><div><span class="eye">Constraint assessment</span><h2>Twelve constraints the business faces, and <em>our response to each.</em></h2></div><p>Four are stated in the brief; eight emerged from market research. Grouped by type and rated by impact on the plan.</p></div>
+    <div id="cons"></div>
+  </div>
+</section>
+
+<!-- OPTIONS -->
+<section class="band" id="options" style="background:#fff">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">03</span><div><span class="eye">Options evaluated</span><h2>Nine options assessed; <em>one meets all four tests.</em></h2></div><p><span class="sc f"></span> pass &nbsp; <span class="sc h"></span> partial &nbsp; <span class="sc n"></span> fail. Volume = absorbs 1,200–1,500 MT/mo within 3 years.</p></div>
+    <div class="tw rv">
+      <table class="tbl">
+        <thead><tr><th>Line</th><th class="c">Volume</th><th class="c">8–10% GP</th><th class="c">Moat</th><th class="c">Anywhere</th><th class="c">Credit</th><th class="c">Rod skill</th><th>Why</th><th>Verdict</th></tr></thead>
+        <tbody id="opt"></tbody>
+      </table>
+    </div>
+    <div class="src">Apar FY26 / Q1 FY27 (Tradebrains, Quartr); Group Nirmal capex (Power Line); DC-MSME winding wire profile; SOIC; VMI (Wire &amp; Cable India); Upstox on cables.</div>
+  </div>
+</section>
+
+<!-- LINE -->
+<section class="band redb" id="line">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">04</span><div><span class="eye">Question 1 · Recommendation</span><h2>A three-tier conductor line, sold on <em>capacity per km</em> rather than price per tonne.</h2></div><p>One line, three tiers, one set of machines and one customer base. Each qualification moves the mix toward higher-margin products.</p></div>
+    <div class="grid g3 ladder">
+      <div class="card tier rv"><div class="im"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Sample_cross-section_of_high_tension_power_%28pylon%29_line.jpg/960px-Sample_cross-section_of_high_tension_power_%28pylon%29_line.jpg" alt="ACSR cross-section"></div><div class="bd"><span class="k">Tier A · Entry · ~35%</span><h3>ACSR / AAC</h3><p>Already produced at Bapi. Builds supply history with state utilities, Nepal and Bangladesh. No bids below cost.</p><div class="st"><div><b>4–5%</b>GP</div><div><b>₹16k</b>GP/MT</div></div></div></div>
+      <div class="card tier rv d1"><div class="im"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Phase2_HVDC_Transmission_Line.jpg/960px-Phase2_HVDC_Transmission_Line.jpg" alt="High voltage line"></div><div class="bd"><span class="k">Tier B · Core · ~45%</span><h3>AL59 / AAAC</h3><p>Low-loss, high-ampacity for new ISTS and RE lines. On our own AL59/6201 rod.</p><div class="st"><div><b>9–11%</b>GP</div><div><b>₹39.5k</b>GP/MT</div></div></div></div>
+      <div class="card tier rv d2"><div class="im"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/ACSR_and_ACCC.JPG/960px-ACSR_and_ACCC.JPG" alt="HTLS conductor"></div><div class="bd"><span class="k">Tier C · Premium · ~17%</span><h3>HTLS + reconductoring</h3><p>ACSS/TW, Al-Zr TACSR/STACIR, gap-type. More capacity on existing towers.</p><div class="st"><div><b>14–18%</b>GP</div><div><b>₹90k</b>GP/MT</div></div></div></div>
+    </div>
+    <h3 class="rv" style="margin:44px 0 18px;font-size:24px">Integrated value chain: metal to commissioned line</h3>
+    <div class="flow rv">
+      <div class="fs own"><div class="c"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/DillingenAluminiumSchrott.jpg/960px-DillingenAluminiumSchrott.jpg" alt=""><b>1</b></div><h4>Metal</h4><p>Ingot + EC scrap</p></div>
+      <div class="fs own"><div class="c"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Aluminium_melting_crucible_casting_process.jpg/960px-Aluminium_melting_crucible_casting_process.jpg" alt=""><b>2</b></div><h4>Alloy rod</h4><p>EC, AL59, 6201, Al-Zr</p></div>
+      <div class="fs"><div class="c"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/USSR_aluminium_cable.JPG/960px-USSR_aluminium_cable.JPG" alt=""><b>3</b></div><h4>Drawing</h4><p>Round + trapezoidal</p></div>
+      <div class="fs"><div class="c"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Sample_cross-section_of_high_tension_power_%28pylon%29_line.jpg/960px-Sample_cross-section_of_high_tension_power_%28pylon%29_line.jpg" alt=""><b>4</b></div><h4>Stranding</h4><p>61-strand, compacted</p></div>
+      <div class="fs"><div class="c"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/ACSR_and_ACCC.JPG/960px-ACSR_and_ACCC.JPG" alt=""><b>5</b></div><h4>Test lab</h4><p>Creep, sag, resistance</p></div>
+      <div class="fs"><div class="c"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Cable_Drum_%28259330823%29.jpeg/960px-Cable_Drum_%28259330823%29.jpeg" alt=""><b>6</b></div><h4>Dispatch</h4><p>Road · Mundra/Kandla</p></div>
+      <div class="fs own"><div class="c"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Overhead_power_line_stringing_CA_2013.jpg/960px-Overhead_power_line_stringing_CA_2013.jpg" alt=""><b>7</b></div><h4>Field service</h4><p>Studies, stringing, buy-back</p></div>
+    </div>
+    <div class="grid g5" style="margin-top:40px">
+      <div class="card stat glass rs"><div class="v num">1,91,474</div><div class="l">ckm of new lines in NEP to 2031-32 (₹9.15 lakh cr)</div></div>
+      <div class="card stat glass rs d1"><div class="v num">~48%</div><div class="l">of India's aluminium goes into power T&amp;D</div></div>
+      <div class="card stat glass rs d2"><div class="v num">₹43k→53k</div><div class="l">Apar EBITDA/MT, FY26 → Q1 FY27, as premium mix grew</div></div>
+      <div class="card stat glass rs d3"><div class="v num">~30%</div><div class="l">Apar FY26 revenue from exports</div></div>
+      <div class="card stat rs d4"><div class="v num">+₹7–9k</div><div class="l">Alloy rod premium per MT (Vedanta list), captured in-house</div></div>
+    </div>
+    <div class="src">CEA NEP via Outlook Business; AlCircle (T&amp;D share); Tradebrains, Quartr (Apar); Vedanta/BALCO list 12 May 2026.</div>
+  </div>
+</section>
+
+<!-- WIN -->
+<section class="band" id="win">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">05</span><div><span class="eye">Question 2 · Customers and defensibility</span><h2>Target customers, positioning and <em>barriers to entry.</em></h2></div><p>Every Year-3 segment pays through letters of credit, milestones or multilateral funding, unlike today's open-credit rod sales.</p></div>
+    <div class="donutw">
+      <div class="rs"><svg class="chart" id="chDonut" viewBox="0 0 260 260"></svg>
+        <div class="dleg"><span><i style="background:#C8102E"></i>TBCB / PGCIL EPCs · 40%</span><span><i style="background:#FF4D6A"></i>Northern transcos · 20%</span><span><i style="background:#FFB36B"></i>Reconductoring · 15%</span><span><i style="background:#140709"></i>Exports · 25%</span></div></div>
+      <div class="grid g4">
+        <div class="card ic rv"><div class="im"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Switchyard_of_electric_substation_750kV.png/960px-Switchyard_of_electric_substation_750kV.png" alt=""><span class="tag k">40%</span></div><div class="bd"><h3>TBCB developers + PGCIL EPCs</h3><p>Adani Energy, Resonia, Tata Power, IndiGrid; KEC, Kalpataru. Diamond Power proved a challenger wins AL59 (Khavda, ±800 kV Bhadla–Fatehpur).</p></div></div>
+        <div class="card ic rv d1"><div class="im"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Transmission_Tower%2C_Kalindi_Kunj_-_panoramio.jpg/960px-Transmission_Tower%2C_Kalindi_Kunj_-_panoramio.jpg" alt=""><span class="tag k">20%</span></div><div class="bd"><h3>Northern transcos</h3><p>RVPN, UPPTCL, HVPNL, PSTCL, HPPTCL. 1–2 truck-days away. Door for Tier A.</p></div></div>
+        <div class="card ic rv d2"><div class="im"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Overhead_Power_Line_worker.JPG/960px-Overhead_Power_Line_worker.JPG" alt=""><span class="tag k">15%</span></div><div class="bd"><h3>HTLS reconductoring</h3><p>Urban and Rajasthan/Gujarat RE corridors with no new right-of-way.</p></div></div>
+        <div class="card ic rv d3"><div class="im"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Container_Ship.jpg/960px-Container_Ship.jpg" alt=""><span class="tag">25% → 30%</span></div><div class="bd"><h3>Export grids</h3><p>Nepal, Bangladesh (ADB-funded), Sri Lanka HTLS, GCC, East Africa. No US (50% S232). EU only with low-carbon proof.</p></div></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card rv">
+        <span class="tag">Geographic reach</span>
+        <h3 style="margin-top:10px">Freight as % of gross profit per tonne</h3>
+        <p>₹4,450/MT long-haul (Vedanta's Chennai add-on) as proxy.</p>
+        <svg class="chart" id="chFreight" viewBox="0 0 560 190"></svg>
+      </div>
+      <div class="card rv d1">
+        <span class="tag">Market access</span>
+        <h3 style="margin:10px 0 14px">Reaching customers beyond North India</h3>
+        <div class="reach">
+          <div><span class="e">1</span><span><b>Qualify first</b>BIS IS 398-2:2025, type tests, PGCIL/CTU, developer vendor lists. Clock starts month 1.</span></div>
+          <div><span class="e">2</span><span><b>Sell with EPCs</b>Named conductor source in turnkey bids, plus engineering support.</span></div>
+          <div><span class="e">3</span><span><b>Export lanes</b>Road to Nepal; Mundra/Kandla to Bangladesh, GCC, Africa. Advance Authorisation + ECGC.</span></div>
+          <div><span class="e">4</span><span><b>Get listed</b>ELECRAMA 2027, Middle East Energy, ADB/World Bank supplier registers.</span></div>
+          <div><span class="e">5</span><span><b>Year 4+ hub</b>Bonded stock in a UAE free zone for fast GCC delivery.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <div class="moat rl">
+        <span class="eye" style="margin-bottom:4px">Barriers to entry · estimated time to replicate</span>
+        <div class="layer"><span class="k">L1</span><div><h4>Alloy metallurgy in our rod mill</h4><p>AL59, 6201, Al-Zr rod in tight spec windows.</p></div><div class="tm"><b>2–3 yrs</b><div class="bar"><i data-w="80"></i></div></div></div>
+        <div class="layer"><span class="k">L2</span><div><h4>Qualification wall</h4><p>BIS, type tests, PGCIL/CTU, vendor lists.</p></div><div class="tm"><b>18–30 mo</b><div class="bar"><i data-w="70"></i></div></div></div>
+        <div class="layer"><span class="k">L3</span><div><h4>Reconductoring engineering</h4><p>Sag-tension studies, stringing, track record.</p></div><div class="tm"><b>3+ yrs</b><div class="bar"><i data-w="92"></i></div></div></div>
+        <div class="layer"><span class="k">L4</span><div><h4>Carbon passport + scrap loop</h4><p>Verified tCO₂e per drum for CBAM and lenders.</p></div><div class="tm"><b>~2 yrs</b><div class="bar"><i data-w="55"></i></div></div></div>
+        <div class="layer"><span class="k">L5</span><div><h4>Hedged pricing desk</h4><p>Fixed export quotes backed by LME/MCX hedges.</p></div><div class="tm"><b>~1 yr</b><div class="bar"><i data-w="35"></i></div></div></div>
+      </div>
+      <div class="card rv d1" style="background:var(--ink);color:#fff;border:none">
+        <span class="tag w">Assessment</span>
+        <h3 style="margin:12px 0 10px;font-size:26px">No barrier is permanent; together they provide a <span style="color:var(--hot)">2–3 year</span> lead.</h3>
+        <p style="color:#CDB7BC">Plain conductor capacity is inexpensive to add (~₹25k per annual tonne). Growth should therefore not rely on lowest-price ACSR tenders, which build no lasting advantage.</p>
+        <div style="margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(255,77,106,.16);border:1px solid rgba(255,77,106,.35)"><b style="color:var(--rose);font-family:var(--fm);font-size:12.5px;letter-spacing:.1em">IMPLICATION FOR THE BOARD</b><br><span style="font-size:17px">Track the line on premium mix and approvals. If premium products are below 40% of volume at month 24, defer HTLS capex.</span></div>
+      </div>
+    </div>
+    <div class="src">Diamond Power orders (Business Standard, Sahi); NEA pre-bid (Jul 2026); ADB BREB/BPDB notices; AlCircle on IS 398; EY on Section 232.</div>
+  </div>
+</section>
+
+<!-- PRODUCTION -->
+<section class="band sand" id="production">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">06</span><div><span class="eye">Production plan</span><h2>What we will produce, in what volume, and <em>on what capacity.</em></h2></div><p>Order-backed production at Bapi, Dausa. Metal is bought against confirmed orders, so inventory exposure stays low.</p></div>
+    <div class="sku">
+      <div class="card rv" style="--tc:#4A4A50"><span class="tag k">Tier A · Existing line</span><h3 style="margin-top:10px">Conventional conductors</h3>
+        <ul><li>ACSR Moose, Zebra, Panther for 132–400 kV lines</li><li>ACSR Dog, Rabbit, Weasel and AAC for 11–33 kV distribution</li><li>AB cable continues on the current line</li><li>Buyers: state utilities, discoms, Nepal, Bangladesh</li></ul></div>
+      <div class="card rv d1" style="--tc:#C8102E"><span class="tag">Tier B · New</span><h3 style="margin-top:10px">High-efficiency alloy conductors</h3>
+        <ul><li>AL59 conductors in Moose, Zebra and Panther equivalents</li><li>AAAC for long spans and coastal or polluted routes</li><li>Drawn from in-house AL59 and 6201 alloy rod</li><li>Buyers: ISTS developers, EPCs, RE evacuation lines</li></ul></div>
+      <div class="card rv d2" style="--tc:#140709"><span class="tag k">Tier C · New, with partner</span><h3 style="margin-top:10px">HTLS and reconductoring</h3>
+        <ul><li>ACSS/TW with annealed aluminium and steel core</li><li>TACSR and STACIR using Al-Zr thermal-resistant wire</li><li>Gap-type designs under technology partnership</li><li>Supplied with fittings, sag-tension studies, supervision</li></ul></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px;grid-template-columns:1.3fr 1fr">
+      <div class="card rv"><span class="tag">Production volume · MT of conductor per year</span><h3 style="margin-top:10px">Output rises to ~17,500 MT in Year 3, with premium tiers at 63%</h3>
+        <svg class="chart" id="chProd" viewBox="0 0 620 290"></svg>
+        <div class="legend"><span><i style="background:#6B6B70"></i>Tier A</span><span><i style="background:#C8102E"></i>Tier B</span><span><i style="background:#140709"></i>Tier C</span><span><i style="background:#F5A524;height:3px"></i>Installed capacity</span></div></div>
+      <div class="rv d1" style="display:flex;flex-direction:column;gap:12px">
+        <div class="kv" style="grid-template-columns:1fr 1fr"><div><b>22,000</b><span>MTPA installed by Year 3 (12,000 in phase A)</span></div><div><b>~80%</b><span>Utilisation in Year 3, ~94% by Year 5</span></div><div><b>≥98.5%</b><span>Rod-to-conductor yield target</span></div><div><b>≥95%</b><span>On-time, in-full delivery target</span></div></div>
+        <div class="card"><h3>Operating model</h3>
+          <div class="list" style="grid-template-columns:1fr"><div><b>Make-to-order:</b> metal bought back-to-back against each order</div><div><b>Phase A (months 0–12):</b> alloy rod conversion, Tier A/B drawing and stranding</div><div><b>Phase B (from month 24):</b> TW drawing, ACSS annealing, HTLS stranding</div><div><b>Quality:</b> in-house type-test lab plus third-party certification</div><div><b>Shifts:</b> three shifts, six days a week</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GTM -->
+<section class="band" id="gtm">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">07</span><div><span class="eye">Go-to-market and sales plan</span><h2>Taking the line to market and building a <em>₹720 cr order book by Year 3.</em></h2></div><p>Phased market entry, named target accounts, a tender pipeline sized to the revenue target, and a sales team built in step with approvals.</p></div>
+    <div class="grid g2" style="grid-template-columns:1.3fr 1fr">
+      <div class="quote rv"><span class="tag w">Positioning statement</span><p style="margin-top:14px">For <b>transmission developers, EPCs and utilities</b> that need more capacity per corridor, Mittalu supplies <b>type-tested AL59 and HTLS conductors made from our own alloy rod</b>, with price-variation-linked pricing and engineering support. Unlike commodity ACSR suppliers, we compete on <b>capacity per kilometre, delivery reliability and lifetime losses.</b></p></div>
+      <div class="card rv d1"><span class="tag">Value proposition</span><h3 style="margin-top:10px">Why customers will switch</h3>
+        <div class="reach" style="margin-top:12px">
+          <div><span class="e">1</span><span><b>Lower lifetime cost</b>HTLS loss savings can repay the price premium in about four years.</span></div>
+          <div><span class="e">2</span><span><b>Supply security</b>Integrated rod, order-backed metal and a ≥95% on-time target.</span></div>
+          <div><span class="e">3</span><span><b>Proximity</b>Bapi, Dausa sits within Rajasthan's transmission and renewable hub.</span></div>
+          <div><span class="e">4</span><span><b>Engineering support</b>Ampacity and sag-tension studies included with premium orders.</span></div>
+        </div></div>
+    </div>
+
+    <h3 class="rv" style="margin:34px 0 14px;font-size:24px">Phased market entry</h3>
+    <div class="phase3">
+      <div class="gp rv" style="border-top:5px solid #6B6B70"><span class="w">PHASE 1 · MONTHS 0–12</span><h3>Beachhead: Rajasthan and North India</h3><dl><dt>Markets</dt><dd>Rajasthan, UP, Haryana, Punjab, Himachal; Nepal</dd><dt>Products</dt><dd>Tier A, first AL59 orders</dd><dt>Buyers</dt><dd>RVPN, UPPTCL, HVPNL, PSTCL, HPPTCL; NEA</dd><dt>Entry route</dt><dd>State tenders, vendor registration, existing rod relationships</dd><dt>Target</dt><dd><b style="color:var(--red)">₹174 cr · 4,536 MT</b></dd></dl></div>
+      <div class="gp rv d1" style="border-top:5px solid var(--red)"><span class="w">PHASE 2 · MONTHS 12–24</span><h3>National transmission projects</h3><dl><dt>Markets</dt><dd>Pan-India ISTS; Rajasthan and Gujarat RE zones; Bangladesh, Sri Lanka</dd><dt>Products</dt><dd>AL59 as the core; first HTLS pilot</dd><dt>Buyers</dt><dd>Adani Energy Solutions, Resonia, Tata Power, IndiGrid, PGCIL; KEC, Kalpataru, Tata Projects</dd><dt>Entry route</dt><dd>CTU/PGCIL approval, EPC framework agreements</dd><dt>Target</dt><dd><b style="color:var(--red)">₹413 cr · 10,368 MT</b></dd></dl></div>
+      <div class="gp rv d2" style="border-top:5px solid var(--ink)"><span class="w">PHASE 3 · MONTHS 24–36</span><h3>Premium products and exports at scale</h3><dl><dt>Markets</dt><dd>Urban reconductoring; GCC; East Africa</dd><dt>Products</dt><dd>HTLS at scale with reconductoring kits</dd><dt>Buyers</dt><dd>Transcos upgrading corridors; GCC and East African utilities through EPCs</dd><dt>Entry route</dt><dd>Reconductoring pilots, ADB/World Bank registers, UAE agents</dd><dt>Target</dt><dd><b style="color:var(--red)">₹721 cr · 17,496 MT</b></dd></dl></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:16px;grid-template-columns:1.35fr 1fr">
+      <div class="tw rv">
+        <table class="tbl">
+          <thead><tr><th>Sales target by segment</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Payment terms</th></tr></thead>
+          <tbody>
+            <tr><td><b>Northern transcos and discoms</b></td><td class="num">₹96 cr<br><small>2,495 MT</small></td><td class="num">₹124 cr<br><small>3,110 MT</small></td><td class="num">₹144 cr<br><small>3,499 MT</small></td><td>LC, scheme-funded</td></tr>
+            <tr><td><b>TBCB developers and EPCs</b></td><td class="num">₹52 cr<br><small>1,361 MT</small></td><td class="num">₹173 cr<br><small>4,355 MT</small></td><td class="num">₹288 cr<br><small>6,998 MT</small></td><td>LC, milestones</td></tr>
+            <tr><td><b>HTLS reconductoring</b></td><td class="num">₹9 cr<br><small>227 MT</small></td><td class="num">₹54 cr<br><small>1,348 MT</small></td><td class="num">₹108 cr<br><small>2,624 MT</small></td><td>LC, milestones</td></tr>
+            <tr><td><b>Exports</b></td><td class="num">₹17 cr<br><small>454 MT</small></td><td class="num">₹62 cr<br><small>1,555 MT</small></td><td class="num">₹180 cr<br><small>4,374 MT</small></td><td>LC + ECGC cover</td></tr>
+            <tr class="win"><td><b>Total</b></td><td class="num"><b>₹174 cr</b></td><td class="num"><b>₹413 cr</b></td><td class="num"><b>₹721 cr</b></td><td>No open credit</td></tr>
+          </tbody>
+        </table>
+        <p style="padding:10px 14px;font-size:14px;color:var(--muted)">Indicative split by tonnage at Dec-26 metal prices. Revenue rises with metal prices, as pricing passes metal through.</p>
+      </div>
+      <div class="card rv d1"><span class="tag">Tender pipeline · Year 3</span><h3 style="margin:10px 0 14px">Pipeline required to secure ₹720 cr</h3>
+        <div class="funnel">
+          <div class="fn" style="width:100%;background:#4A4A50"><span>Tenders tracked</span><b>₹12,000 cr</b></div>
+          <div class="fn" style="width:84%;background:#7A0A1C;transition-delay:.15s"><span>Pre-qualified</span><b>₹6,000 cr</b></div>
+          <div class="fn" style="width:68%;background:#A30D25;transition-delay:.3s"><span>Bids submitted</span><b>₹3,600 cr</b></div>
+          <div class="fn" style="width:52%;background:var(--red);transition-delay:.45s"><span>Orders won</span><b>₹720 cr</b></div>
+        </div>
+        <p style="margin-top:12px;font-size:14.5px">Assumes a ~20% bid win rate, i.e. 5x bid coverage: about ₹300 cr of bids, or 10–15 tenders, every month.</p></div>
+    </div>
+
+    <h3 class="rv" style="margin:34px 0 14px;font-size:24px">Sales organisation, built in step with approvals</h3>
+    <div class="team">
+      <div class="role rv"><h4>Head of Conductor Sales</h4><p>Owns the order book, pricing floors and the North Star metric.</p><div class="hc"><span>Y1 1</span><span>Y2 1</span><span>Y3 1</span></div></div>
+      <div class="role rv d1"><h4>Key account managers</h4><p>TBCB developers and EPCs; framework agreements and repeat orders.</p><div class="hc"><span>Y1 1</span><span>Y2 2</span><span>Y3 3</span></div></div>
+      <div class="role rv d2"><h4>Tender and bid desk</h4><p>Tender tracking, estimation, technical and commercial bid documents.</p><div class="hc"><span>Y1 2</span><span>Y2 3</span><span>Y3 4</span></div></div>
+      <div class="role rv"><h4>Application engineers</h4><p>Ampacity, loss and sag-tension studies that support premium bids.</p><div class="hc"><span>Y1 1</span><span>Y2 2</span><span>Y3 3</span></div></div>
+      <div class="role rv d1"><h4>Export managers</h4><p>SAARC first, then GCC and Africa, supported by country agents.</p><div class="hc"><span>Y1 1</span><span>Y2 1</span><span>Y3 2</span></div></div>
+      <div class="role rv d2"><h4>Contracts and metal-risk desk</h4><p>Price-variation clauses, hedging, LC and ECGC documentation.</p><div class="hc"><span>Y1 1</span><span>Y2 1</span><span>Y3 1</span></div></div>
+    </div>
+
+    <div class="grid g3" style="margin-top:16px">
+      <div class="ns rv"><span class="tag w">North Star metric</span><h3>Premium tonnes shipped per month</h3><p>Captures both growth and margin. Target: ~920 MT/month of Tier B and C by Year 3.</p></div>
+      <div class="card rv d1"><span class="tag">Sales and delivery KPIs</span>
+        <div class="met"><span>Pipeline coverage</span><span>≥5x</span><span>Bid win rate</span><span>18–22%</span><span>Premium share of orders (Y3)</span><span>≥55%</span><span>Order book</span><span>≥4 months</span><span>On-time, in-full</span><span>≥95%</span><span>Receivable days</span><span>≤60</span><span>Repeat / framework share</span><span>≥40%</span></div></div>
+      <div class="card rv d2"><span class="tag">Commercial policy</span>
+        <div class="list" style="grid-template-columns:1fr;margin-top:12px"><div><b>Pricing:</b> metal index plus a conversion fee per tier</div><div><b>Floors:</b> minimum conversion margin; no bids below it</div><div><b>Terms:</b> LC or bank guarantee; no open credit</div><div><b>Retention:</b> rate contracts, restoration stock, scrap buy-back credit</div><div><b>Upsell:</b> loss-savings calculator to move Tier A buyers to AL59</div></div></div>
+    </div>
+
+    <div class="card rv" style="margin-top:14px"><span class="tag k">Commercial experiments, Year 1</span>
+      <div class="grid g3" style="margin-top:12px">
+        <div><h3 style="font-size:17px">Lifetime-cost vs price-led bids</h3><p>Compare win rate and realised margin across 20 bids each.</p></div>
+        <div><h3 style="font-size:17px">Pricing structure for exports</h3><p>Metal-linked pricing vs fixed price with a hedging premium.</p></div>
+        <div><h3 style="font-size:17px">Direct vs EPC-consortium bids</h3><p>Compare cost of sale, cycle time and payment security.</p></div>
+      </div></div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="band dark2" id="numbers">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">08</span><div><span class="eye">Question 3 · Financial case</span><h2>The line clears 8% gross margin once premium products exceed <em>~45% of volume.</em></h2></div><p>All at Dec-26 metal (rod transfer ~₹330/kg). GP = revenue minus metal and direct conversion, same basis as the 3% rod figure.</p></div>
+    <div class="grid g2" style="grid-template-columns:1.35fr 1fr;margin-bottom:14px">
+      <div class="card rv"><span class="tag w">Revenue trajectory · ₹ cr</span><h3 style="margin-top:10px">Group revenue from ₹713 cr to ~₹1,500 cr by Year 5</h3><svg class="chart" id="chRev" viewBox="0 0 640 290"></svg>
+        <div class="legend"><span><i style="background:#6B6B70"></i>Open-market rod</span><span><i style="background:var(--hot)"></i>Conductor line</span><span><i style="background:#FFD3A1;height:3px"></i>Group gross profit (right axis)</span></div></div>
+      <div class="card rv d1"><span class="tag w">Year 5 scenarios</span><h3 style="margin-top:10px">Revenue potential range</h3>
+        <div class="scn" style="grid-template-columns:1fr">
+          <div class="sc3"><span class="k">DOWNSIDE · 50% premium, 80% volume</span><b>₹1,300 cr</b><p>Group GP ~₹92 cr. Line still at ~8.6% GP.</p></div>
+          <div class="sc3 base"><span class="k">BASE · 70% premium, 1,600 MT/mo captive</span><b>₹1,500 cr</b><p>Group GP ~₹125 cr; line revenue ₹865 cr at ~10% GP.</p></div>
+          <div class="sc3"><span class="k">UPSIDE · 77% premium + Phase 2 + 2026 avg metal</span><b>₹1,875 cr</b><p>Adds ~₹206 cr transformer conductors; group GP ~₹165 cr.</p></div>
+        </div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card rv"><span class="tag w">Rod output, MT/month</span><h3 style="margin-top:10px">Captive demand drives utilisation to 70%</h3><svg class="chart" id="chRamp" viewBox="0 0 600 280"></svg>
+        <div class="legend"><span><i style="background:#6B6B70"></i>Open market</span><span><i style="background:var(--hot)"></i>Captive</span><span><i style="background:#fff;height:3px"></i>2,500 ceiling</span><span><i style="background:#FFD3A1;height:3px"></i>3,000 target</span></div></div>
+      <div class="card rv d1"><span class="tag w">₹ cr per year</span><h3 style="margin-top:10px">Group gross profit rises ~5x by Year 3</h3><svg class="chart" id="chBridge" viewBox="0 0 600 280"></svg>
+        <div class="src">Captive rod still earns its 3% at market transfer price. Group GP 3.0% → 7.6% of ~₹1,375 cr external revenue.</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="tw rv" style="border:none">
+        <table class="tbl">
+          <thead><tr><th>Year 3</th><th>MT/yr</th><th>₹ lakh/MT</th><th>Rev ₹ cr</th><th>GP %</th><th>GP ₹ cr</th></tr></thead>
+          <tbody>
+            <tr><td><b>Tier A</b> ACSR/AAC</td><td class="num">6,500</td><td class="num">3.65</td><td class="num">237</td><td class="num">4.5%</td><td class="num">10.7</td></tr>
+            <tr><td><b>Tier B</b> AL59/AAAC</td><td class="num">8,000</td><td class="num">3.95</td><td class="num">316</td><td class="num">10.0%</td><td class="num">31.6</td></tr>
+            <tr><td><b>Tier C</b> HTLS</td><td class="num">3,000</td><td class="num">5.60</td><td class="num">168</td><td class="num">16.0%</td><td class="num">26.9</td></tr>
+            <tr class="win"><td><b>Line total</b></td><td class="num"><b>17,500</b></td><td class="num">4.12</td><td class="num"><b>721</b></td><td class="num"><b>9.6%</b></td><td class="num"><b>69.2</b></td></tr>
+          </tbody>
+        </table>
+        <p style="padding:12px 14px;font-size:14.5px;color:var(--muted)">17,500 MT conductor uses ~16,200 MT of our rod; cores bought in. Tier GP anchored to Apar's ~8.2–8.5% conductor EBITDA and 4–6% for commodity converters.</p>
+      </div>
+      <div class="card rv d1" style="background:linear-gradient(145deg,var(--red),#E0233F);border:none">
+        <span class="tag w">Sensitivity</span>
+        <h3 style="margin:10px 0 14px;color:#fff">Gross margin vs premium product mix</h3>
+        <div class="ctl"><label style="color:#fff">Tier B + C share of tonnes <span id="lm" style="color:#FFD3A1"></span></label><input type="range" id="im" min="20" max="85" value="63"></div>
+        <div class="out w" style="grid-template-columns:repeat(3,1fr)">
+          <div><b id="mG">0</b><span>Line GP %</span></div>
+          <div><b id="mC">0</b><span>GP ₹ cr/yr</span></div>
+          <div id="mVb"><b id="mV">0</b><span>vs 8–10%</span></div>
+        </div>
+        <p style="color:#FFE1E6;margin-top:12px;font-size:15.5px">8% needs ~42% premium; 9% needs ~55%. Plain conductors alone: ~4.5%.</p>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card rv"><span class="tag w">Investment</span><h3 style="margin-top:10px">₹235–340 cr total</h3><svg class="chart" id="chCapex" viewBox="0 0 400 190"></svg><div class="src">Nirmal: 60,000 t for ₹150 cr. IMARC: integrated HTLS ₹300–500 cr. Lower here: rod mill exists.</div></div>
+      <div class="card rv d1"><span class="tag w">Returns (Year 3)</span><div class="grid g2" style="margin-top:12px;gap:18px">
+        <div class="stat"><div class="v num">₹69<small>cr</small></div><div class="l">Line GP, Year 3</div></div>
+        <div class="stat"><div class="v num">+₹14<small>cr</small></div><div class="l">Extra rod GP</div></div>
+        <div class="stat"><div class="v num">₹50–60<small>cr</small></div><div class="l">Incremental EBITDA after ₹20–25 cr overheads</div></div>
+        <div class="stat"><div class="v num">4–5<small>yrs</small></div><div class="l">Payback</div></div></div></div>
+      <div class="card rv d2" style="border-color:rgba(255,77,106,.45)"><span class="tag">Downside protection</span><h3 style="margin:10px 0">The downside case still beats rod margins</h3><p>Without premium approvals, the same machines run ACSR at ~4.5% GP vs rod's 3%. At-risk capex: the ₹20–35 cr HTLS tranche, released only at Gate 2. A 39% premium mix still gives ~₹51 cr at ~7.5%.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REALITY -->
+<section class="band sand" id="reality">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">09</span><div><span class="eye">Review of targets</span><h2>Targets we support, qualify or <em>recommend restating.</em></h2></div><p>Green: supported · Amber: conditional · Red: recommend restating.</p></div>
+    <div class="rcw">
+      <div class="rc rl"><h4>8–10% gross profit</h4><div class="light a"><i></i><i></i><i></i></div><p>Only above ~42% premium tonnes. Fix the definition too: peers' "gross margin" excludes conversion (Diamond ~19–23%), so not comparable.</p></div>
+      <div class="rc rl d1"><h4>1,200–1,500 MT/mo in 3 yrs</h4><div class="light a"><i></i><i></i><i></i></div><p>1,200 is realistic. 1,500 is a stretch: PGCIL-level approvals need supply history. Plan to 1,350.</p></div>
+      <div class="rc rl d2"><h4>No geographic limits</h4><div class="light r"><i></i><i></i><i></i></div><p>US: 50% Sec 232 on full value. EU: CBAM. Restate as India + SAARC + GCC + Africa + ASEAN.</p></div>
+      <div class="rc rl d3"><h4>One line, not several</h4><div class="light g"><i></i><i></i><i></i></div><p>Three tiers, one machine set, one buyer base, one qualification path. Still one line.</p></div>
+      <div class="rc rl d4"><h4>"Wire rod has no moat"</h4><div class="light g"><i></i><i></i><i></i></div><p>True for EC rod. False for alloy and thermal-resistant rod, which is where this plan puts our 30 years.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section class="band sand" id="tradeoffs">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">10</span><div><span class="eye">Opportunity trade-offs</span><h2>Why conductors first, what we give up, <em>and what comes next.</em></h2></div><p>Every option on the table is a real opportunity. The constraints decide which one goes first; the others are sequenced, not discarded.</p></div>
+    <div class="grid g4">
+      <div class="card rv"><span class="tag">C01 · Volume</span><h3 style="margin-top:10px">Only conductors absorb 1,200–1,500 MT/month</h3><p>About 90–95% of India's wire rod already goes into overhead lines. A conductor uses roughly one tonne of rod per tonne of product, so one product family can take the whole captive target.</p></div>
+      <div class="card rv d1"><span class="tag">C05 · Margin</span><h3 style="margin-top:10px">Premium tiers earn 10–16%</h3><p>AL59 and HTLS move gross margin from 3% to ~9.6% by Year 3. Apar earns ₹43,000–53,000 EBITDA per MT on a 46% premium mix.</p></div>
+      <div class="card rv d2"><span class="tag">C07 · Credit</span><h3 style="margin-top:10px">Buyers who pay</h3><p>Utilities and large EPCs pay on LC or milestone terms, replacing open credit to small wire drawers. India's transmission plan runs to ₹9.15 lakh crore.</p></div>
+      <div class="card red rv d3"><span class="tag w">Execution</span><h3 style="margin-top:10px">Builds on what exists</h3><p style="color:#FFE1E6">Mittalu already makes AAC, AAAC and ACSR. Moving up the range carries less risk than starting a new product family.</p></div>
+    </div>
+    <h3 class="rv" style="font-size:24px;margin:30px 0 12px">What we give up, and how we limit the cost</h3>
+    <div class="grid" style="gap:10px">
+      <div class="tof rv"><div class="gv"><span class="lbl">Trade-off 1 · Concentration</span><h4>₹124 cr of plant and ~₹193 cr of working capital go into one line</h4><p>For three years there is no money for two or three parallel bets.</p></div><div class="gt"><span class="lbl">How we limit it</span><h4>Release capital in gates</h4><p>HTLS equipment only after a utility trial order (Gate 2); reuse spare Bapi capacity, saving ~₹28 cr per 1,000 MT/month.</p></div></div>
+      <div class="tof rv"><div class="gv"><span class="lbl">Trade-off 2 · Speed</span><h4>Approvals and type tests take 12–18 months</h4><p>Year-1 EBITDA from the new line is only ~₹4 cr; a quicker product such as welding wire would show results sooner.</p></div><div class="gt"><span class="lbl">How we limit it</span><h4>Sell existing capacity from month one</h4><p>The <a href="sales-engine.html">sales engine</a> sells current ACSR, AAAC and AB cable while approvals for AL59 run in parallel.</p></div></div>
+      <div class="tof rv"><div class="gv"><span class="lbl">Trade-off 3 · Rod share</span><h4>Open-market rod stays near 1,650 MT/month</h4><p>We stop chasing rod volume with riskier private buyers.</p></div><div class="gt"><span class="lbl">How we limit it</span><h4>Fix rod economics instead</h4><p><a href="operations.html">Operating levers</a> raise rod gross margin from 3% to 4–5% on the volume we keep.</p></div></div>
+      <div class="tof rv"><div class="gv"><span class="lbl">Trade-off 4 · Customer mix</span><h4>Utilities and EPCs dominate the order book</h4><p>Government payment cycles and tender pricing pressure replace small-buyer credit risk.</p></div><div class="gt"><span class="lbl">How we limit it</span><h4>Terms and price formulas</h4><p>LC and milestone terms, at least 90% of orders with metal price variation, and a credit tier for every account.</p></div></div>
+      <div class="tof rv"><div class="gv"><span class="lbl">Trade-off 5 · Competition</span><h4>Apar, Sterlite and other leaders already sell AL59 and HTLS</h4><p>We enter a market with established, approved suppliers.</p></div><div class="gt"><span class="lbl">How we limit it</span><h4>Compete where we are advantaged</h4><p>North and West India freight, in-house alloy rod and faster delivery on mid-size packages.</p></div></div>
+    </div>
+    <h3 class="rv" style="font-size:24px;margin:30px 0 12px">Why not the other options, and when to revisit them</h3>
+    <div class="tw rv"><table class="tbl" style="font-size:15.5px"><thead><tr><th>Option</th><th>What it offers</th><th>Why not first</th><th>When</th></tr></thead><tbody>
+      <tr><td><b>Transformer winding conductors</b></td><td>~3x profit per tonne; copper at $12,195/t vs aluminium at $2,980/t drives substitution</td><td>Absorbs 300–500 MT/month, well below the captive target; 6–12 months of OEM qualification</td><td><span class="vd l">Second-best</span></td></tr>
+      <tr><td><b>AB cable and covered conductor</b></td><td>Already made; RDSS-funded feeders</td><td>Little aluminium per km; discom payment risk</td><td><span class="vd l">Phase 2</span></td></tr>
+      <tr><td><b>Alloy rod as a product</b></td><td>₹7,000–9,000/MT premium over EC rod</td><td>Returns to a commodity sale to other conductor makers</td><td><span class="vd l">Phase 2</span></td></tr>
+      <tr><td><b>Conform busbars and flat products</b></td><td>Battery storage, data centres, switchgear</td><td>Market still forming; small tonnage</td><td><span class="vd l">Phase 3</span></td></tr>
+      <tr><td><b>Welding and fastener wire</b></td><td>High margin per tonne</td><td>A few hundred MT/month at most</td><td><span class="vd l">Niche</span></td></tr>
+      <tr><td><b>LT/HT power cables</b></td><td>Large market</td><td>Brand-led, insulation capex, competes with our own rod customers</td><td><span class="vd n">No</span></td></tr>
+      <tr><td><b>Round enamelled aluminium wire</b></td><td>Simple process</td><td>~500 producers at ~60% use; 4–6% margins</td><td><span class="vd n">No</span></td></tr>
+      <tr><td><b>Extrusion, sheet or foil</b></td><td>Large markets</td><td>Needs billets or slabs, not rod; different process and much larger capex</td><td><span class="vd n">Out of scope</span></td></tr>
+    </tbody></table></div>
+    <div class="quote noq rv" style="margin-top:16px">
+      <p><b>If Q1 changes the answer.</b> If Mittalu's conductor line is already large and fully used, the plan becomes an upgrade (AL59, HTLS, alloy rod) with smaller capex. If conductors are judged saturated, the second-best forward step is <b>aluminium transformer winding conductors</b> (paper-covered and enamelled strip, continuously transposed conductor) bundled with covered conductor. Mittalu's own website already positions EC rod for transformer windings. India's winding-wire market was ~569 kt in CY24 across ~500 producers at ~60% utilisation, and the largest aluminium player runs ~25 ktpa, so the volume ceiling is real: 400–700 MT/month by Year 5, at 10–14% gross margin. It would need its own DPR after Round 2.</p>
+    </div>
+    <p class="src">Longer-term expansion (exports to GCC and Africa, Conform busbars, testing lab as a service, recycling loop) is set out in <a href="#scale">section 11</a>.</p>
+  </div>
+</section>
+
+
+<!-- SCALE -->
+<section class="band" id="scale">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">11</span><div><span class="eye">Growth beyond Year 3</span><h2>Adjacent opportunities that build an <em>electrical-aluminium</em> platform.</h2></div><p>Released only after Year-3 targets are met. Each opportunity reuses our rod, our customers or our approvals.</p></div>
+    <div class="phases rv">
+      <div class="ph"><span class="y">PHASE 1 · Y0–3</span><h3>Mittalu Grid</h3><p>3 conductor tiers · 1,350 MT/mo captive · first exports</p></div>
+      <div class="ph"><span class="y">PHASE 2 · Y3–5</span><h3>Transformer + distribution</h3><p>Same utilities, new family · +300–600 MT/mo</p></div>
+      <div class="ph"><span class="y">PHASE 3 · Y5+</span><h3>New electrical loads</h3><p>Busbars, specialty wire, recycling, GCC hub</p></div>
+    </div>
+    <div class="grid g4" id="ideas"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card rv"><span class="tag">Existing rod business</span><h3 style="margin-top:10px">Improving the economics of wire rod</h3>
+        <div class="list"><div><b>Metal-linked pricing</b> + MCX hedge locks the 3%</div><div><b>Toll conversion</b>: their metal, zero credit risk</div><div><b>Low-carbon rod</b> with tCO₂e per coil</div><div><b>Consignment stock</b> at big wire drawers</div><div><b>TReDS / channel finance</b>: banks lend, not us</div><div><b>Spec rod</b>: big coils, tight tolerance, conductivity bands</div></div></div>
+      <div class="card rv d1"><span class="tag">Integrations</span><h3 style="margin-top:10px">Supporting integrations around the line</h3>
+        <div class="list"><div><b>Backward</b>: scrap yard + discom EC-scrap contracts</div><div><b>Energy</b>: open-access RE power for melting</div><div><b>Forward</b>: stringing + live-line crews via partner</div><div><b>Tech</b>: non-exclusive HTLS core partner</div><div><b>Commercial</b>: 2–3 EPC framework deals</div><div><b>Data</b>: sensor-ready lines (Phase 3)</div></div></div>
+    </div>
+    <div class="src">Phase 2/3 tonnage and GP bands are planning estimates, validated at each gate. Cu/Al prices: MeltValue, LME official cash, 9 Dec 2026.</div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="band redb" id="plan">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">12</span><div><span class="eye">Implementation roadmap</span><h2>36-month roadmap with capital released in <em>four stage gates.</em></h2></div><p>Each gate has a measurable condition that releases, or withholds, the next tranche of capital.</p></div>
+    <div class="gates rv">
+      <div class="fill"></div>
+      <div class="gate"><span class="dot">0</span><span class="w">MONTH 0–6</span><h3>Set up</h3><ul><li>Tranche 1: alloy rod + Tier A/B lines</li><li>AL59/6201 rod trials</li><li>Hire conductor head + 2 engineers</li><li>BIS + vendor registrations</li></ul><div class="k"><b>KPI</b>2 alloy grades in spec</div></div>
+      <div class="gate"><span class="dot">1</span><span class="w">MONTH 6–12</span><h3>Gate 1</h3><ul><li>Lines live, first type tests</li><li>First ACSR: states, Nepal</li><li>HTLS partner shortlist</li><li>Toll-draw to fill capacity</li></ul><div class="k"><b>GO IF</b>2 type-tested designs + ₹100 cr orders</div></div>
+      <div class="gate"><span class="dot">2</span><span class="w">MONTH 12–24</span><h3>Gate 2</h3><ul><li>PGCIL/CTU + developer approvals</li><li>First AL59 on ISTS lines</li><li>Reconductoring pilot</li><li>PV clauses on ≥90% of book</li></ul><div class="k"><b>GO IF</b>premium ≥40% → release HTLS ₹20–35 cr</div></div>
+      <div class="gate"><span class="dot">3</span><span class="w">MONTH 24–36</span><h3>Gate 3</h3><ul><li>HTLS at scale</li><li>Exports 20–25%</li><li>Carbon passport live</li><li>Phase-2 case to board</li></ul><div class="k"><b>GO IF</b>1,200 MT/mo at ≥8.5% GP</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPENDIX -->
+<section class="band" id="questions">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">13</span><div><span class="eye">Clarifying questions for Round 2</span><h2>Eighteen questions that could change the plan. <em>The first one decides it.</em></h2></div><p>The brief invites clarifying questions. Each one below names why it matters and how the answer would change the recommendation.</p></div>
+    <div class="qhd"><span>#</span><span>Question</span><span>Why it matters</span><span>How the answer changes the plan</span></div>
+    <div id="qlist"></div>
+  </div>
+</section>
+
+<section class="band" id="appendix">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">14</span><div><span class="eye">Appendix</span><h2>Assumptions and <em>calculations.</em></h2></div><p>Indicative estimates; each assumption is stated so it can be tested. Select a panel to expand.</p></div>
+    <div class="grid g2" style="align-items:start">
+      <details class="rv"><summary>10 key assumptions</summary><div class="in2"><div class="tw"><table class="tbl">
+        <thead><tr><th>Assumption</th><th>Value</th><th>Basis</th></tr></thead><tbody>
+        <tr><td>Rod realisation</td><td>~₹330/kg</td><td>NALCO ₹332.65–337/kg (3 Dec 2026), small discount</td></tr>
+        <tr><td>2026 rod high</td><td>₹417.25/kg</td><td>Hindalco, 29 Apr 2026</td></tr>
+        <tr><td>Metal share</td><td>~94%</td><td>Assumed, back-solved to 3% GP</td></tr>
+        <tr><td>Freight proxy</td><td>₹4,450/MT</td><td>Vedanta Chennai add-on, May 2026</td></tr>
+        <tr><td>Alloy rod premium</td><td>₹7–9k/MT</td><td>AL59 ₹4,37,250 · T4 ₹4,36,750 · 6201 ₹4,35,250 vs EC ₹4,28,250</td></tr>
+        <tr><td>Tier GP</td><td>4.5 / 10 / 16%</td><td>Apar ~8.2–8.5% EBITDA; converters 4–6%</td></tr>
+        <tr><td>Tier price</td><td>3.65 / 3.95 / 5.60 lakh</td><td>Rod + conversion; HTLS incl. core</td></tr>
+        <tr><td>Fixed capex</td><td>₹95–150 cr</td><td>Rod 15–25 · lines 45–65 · HTLS + lab 20–35 · buildings 15–25</td></tr>
+        <tr><td>Working capital</td><td>₹140–190 cr</td><td>~75–95 days of line revenue</td></tr>
+        <tr><td>New overheads</td><td>₹20–25 cr/yr</td><td>Sales, engineering, lab, exports</td></tr><tr><td>Existing assets</td><td>Bapi lines</td><td>Reuse of current AAC/AAAC/ACSR lines may lower capex</td></tr></tbody></table></div></div></details>
+      <details class="rv d1"><summary>Workings, line by line</summary><div class="in2"><p class="mono">
+        Revenue = 1,800 × 12 × ₹3.30 lakh = ₹713 cr<br>(₹901 cr at ₹4.17 lakh)<br>
+        GP = 3% × 713 = ₹21.4 cr ≈ ₹9,900/MT<br>
+        Stock hit = 1,800 MT × (₹417 − ₹333)/kg = ₹15.1 cr<br>
+        Freight = 4,450 ÷ 9,900 = 45% · ÷ 39,500 = 11%<br>
+        Y3 rod = 1,650 + 1,350 = 3,000 MT/mo = 70%<br>
+        Y3 rod GP = 3% × 3,000 × 12 × 3.30 lakh = ₹35.6 cr<br>
+        Y3 line GP = 10.7 + 31.6 + 26.9 = ₹69.2 cr (9.6%)<br>
+        Y3 group GP = 35.6 + 69.2 = ₹104.8 cr<br>
+        Downside 39% premium = ₹51 cr on ₹683 cr = 7.5%<br>
+        Apar: 12,712 cr ÷ 2,41,788 MT = ₹5.26 lakh/MT → 8.2%</p>
+        <p style="margin-top:12px;font-size:15.5px;color:var(--muted)">Validate first: our real metal-cost split, and Tier B pricing on 3 live developer RFQs.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid" style="grid-template-columns:1fr 3fr;gap:30px">
+      <div><a class="brand" href="#top"><img src="assets/favicon.png" alt="">Mittalu <span>Grid</span></a><p style="margin-top:14px">Case response for the Founder's Office (Growth, Product &amp; Business Strategy) role, Vinayak Enterprises / Mittalu Pvt. Ltd. Prepared by Preetam Priyabrat, December 2026. Market data as of dates cited; internal figures beyond the brief are assumptions.</p><p style="margin-top:10px"><a href="operations.html">Rod operations</a> · <a href="conductors.html">Conductor guide</a> · <a href="dpr.html">Capex DPR</a> · <a href="sales-engine.html">Sales engine</a></p></div>
+      <div><h4>Sources</h4><ol>
+        <li><a href="https://aluminiummagazine.com/mag/business/current-aluminium-price.html">NALCO rod range, 3 Dec 2026</a></li>
+        <li><a href="https://www.hindalco.com/Upload/PDF/primary-ready-reckoner-29-april-2026.pdf">Hindalco ready reckoner, Apr 2026</a></li>
+        <li><a href="https://d2cwogunyrfjf.cloudfront.net/wp-content/uploads/2026/05/PrimaryAL-PriceList-12.05.2026.pdf">Vedanta/BALCO price list, May 2026</a></li>
+        <li><a href="https://nalcoindia.com/wp-content/uploads/2019/01/Wire-Rod-19-03-2026.pdf">NALCO wire rod circular, Mar 2026</a></li>
+        <li><a href="https://nexizo.ai/non-ferrous-category/aluminium-wire-rod-brand-nalco-purity-99.70%25">Nexizo NALCO rod listings</a></li>
+        <li><a href="https://www.zawya.com/en/insights/lme-metals-whipsawed-by-war-and-peace-in-first-half-of-2026-andy-home-329544">Reuters/Zawya: LME H1 2026</a></li>
+        <li><a href="https://primexbt.com/market-research/aluminium-price-prediction-forecast/">PrimeXBT: LME 3M, 9 Dec</a></li>
+        <li><a href="https://meltvalue.com/lme-prices">MeltValue: LME cash, 9 Dec</a></li>
+        <li><a href="https://tradebrains.in/apar-industries-stock-which-business-delivered-the-strongest-growth/">Tradebrains: Apar FY26</a></li>
+        <li><a href="https://quartr.com/events/apar-industries-limited-aparinds-q1-26-27_F6sC4eoF">Quartr: Apar Q1 FY27</a></li>
+        <li><a href="https://quartr.com/events/apar-industries-limited-aparinds-q4-25-26_F6sCVgPy">Quartr: Apar Q4 FY26</a></li>
+        <li><a href="https://www.alcircle.com/news/indias-aluminium-conductor-opportunity-inr-150-5-000-million-plant-investments-meet-an-inr-91-6-trillion-grid-expansion-122160">AlCircle: conductor plants</a></li>
+        <li><a href="https://powerline.net.in/2026/03/06/group-nirmal-engineering-the-power-transition/">Power Line: Group Nirmal</a></li>
+        <li><a href="https://powerpeakdigest.com/diamond-power-fy26-order-book-growth/">Diamond Power FY26</a></li>
+        <li><a href="https://www.sahi.com/news/diamond-power-secures-708-crore-contract-from-adani-energy-for-hvdc-green-energy-project">Diamond Power HVDC order</a></li>
+        <li><a href="https://www.outlookbusiness.com/amp/story/spotlight/news-wire/india-adds-113013-mva-grid-transformation-capacity-in-fy26-meets-90-of-cea-target">Outlook Business: NEP</a></li>
+        <li><a href="https://powerline.net.in/2026/03/23/building-capacity-strengthening-the-transmission-network/">Power Line: FY26 additions</a></li>
+        <li><a href="https://www.alcircle.com/news/india-s-9-15-lakh-crore-power-grid-push-could-drive-new-aluminium-demand-121099">AlCircle: T&amp;D aluminium share</a></li>
+        <li><a href="https://iecc.gspp.berkeley.edu/resources/htls-conductors-india-grid/">Berkeley IECC: HTLS</a></li>
+        <li><a href="https://kshinternational.com/investor-relations-documents/Material-Documents/36.%20Industry%20report%20fron%20CARE_compressed.pdf">CARE: winding wire market</a></li>
+        <li><a href="https://soic.substack.com/p/the-ctc-bottleneck">SOIC: CTC bottleneck</a></li>
+        <li><a href="https://www.wirecable.in/vidya-metal-reaches/">VMI 25,000 TPA</a></li>
+        <li><a href="https://taxnews.ey.com/news/2026-0788-us-presidential-proclamation-modifies-section-232-tariffs-on-steel-aluminum-copper-and-their-derivative-products">EY: Section 232</a></li>
+        <li><a href="https://greensutra.in/?p=237178">GreenSutra: CBAM defaults</a></li>
+        <li><a href="https://news.metal.com/newscontent/104160201-smm-analysis-cbam-costs-and-emissions-data-reshape-european-procurement-of-indian-steel">SMM: CBAM Q3 price</a></li>
+        <li><a href="https://www.alcircle.com/news/union-budget-spotlight-aai-demands-tougher-aluminium-products-import-norms-117044">AlCircle: duties</a></li>
+        <li><a href="https://nea.org.np/uploads/users/65/Tender/Pre%20Bid%20Meeting%20Presentation%20Slides.pdf">NEA 400 kV pre-bid</a></li>
+        <li><a href="https://www.adb.org/node/1182906">ADB: BREB conductors</a></li>
+        <li><a href="https://upstox.com/news/upstox-originals/latest-updates/can-india-s-wires-and-cables-makers-keep-their-margins-as-competition-heats-up/article-201375/">Upstox: cables 2026</a></li>
+        <li><a href="https://vedantaaluminium.com/products/wire-rods/">Vedanta: wire rods</a></li>
+      </ol>
+      <p style="margin-top:16px;font-size:13px">Photos: <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> contributors, used under their CC BY / CC BY-SA or public-domain licences (Transmission Tower Kalindi Kunj; ACSR and ACCC; Sample cross-section of high tension line; Aluminum ingots at Norwegian Aluminium Company; Aluminium melting crucible casting process; Cable Drum; Switchyard of electric substation 750kV; Overhead Power Line worker; Overhead power line stringing CA 2013; Phase2 HVDC Transmission Line; Container Ship; DillingenAluminiumSchrott; USSR aluminium cable; Adani solar farms Kollegal; Distribution transformer in Japan; Winding transformer coils; 230kV substation busbars; Virginia Tech data center; Enamelled copper wire; Sunset with Power Lines).</p></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg',W='https://upload.wikimedia.org/wikipedia/commons/thumb/';
+const img=p=>W+p+'/960px-'+p.split('/').pop();
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const fmt=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+['#tk','#ch'].forEach(s=>{const t=$(s);t.innerHTML+=t.innerHTML});
+const QS=[['Decisive question',[
+ ['Q1','Do we already manufacture conductors at Bapi? What capacity (MT/month), utilisation, product range, approvals and expansion plans?','The website lists AAC, AAAC and ACSR for 11–220 kV and 100+ projects; the brief describes rod only.','Spare capacity: the plan becomes an upgrade, ~₹28 cr less capex per 1,000 MT/month. Full and committed: add premium capacity. Conductors ruled out: move to winding conductors (second-best).',1]]],
+['Volume and customers',[
+ ['Q2','Who are the top 10 rod buyers, and what share of volume and receivables do they hold?','Concentration and credit exposure; some buyers would become conductor competitors.','Sets credit tiers and which accounts to protect when the new line starts.'],
+ ['Q3','How does monthly volume split by channel: cable makers, conductor makers, traders, our own conductor and AB cable lines, government, retail?','Shows how much rod is already captive, and the B2B, B2C and government mix.','Resets the captive baseline and the 1,200–1,500 MT/month gap.'],
+ ['Q4','Where do we sell by region, and what is freight per MT?','Tests the North India ceiling and freight assumptions.','Confirms or widens the target geography for conductors.'],
+ ['Q5','Is the 2,500 MT/month ceiling a demand, credit or capacity limit?','A credit limit can be lifted with LC, TReDS or insurance.','If credit: some volume returns without new capex.']]],
+['Plant and cost',[
+ ['Q6','What are the capacity and utilisation of the Delhi CCR and the Bapi plant?','Decides where alloy rod and conductor capex should sit.','Changes the capex scope and phasing.'],
+ ['Q7','What is the metal mix (primary, scrap, molten or traded), who supplies it and how is it priced against LME?','At list prices, primary ingot leaves a loss; the 3% margin implies ~₹19,000/MT cheaper metal.','Sizes lever L1–L2 and the EC-grade risk of more scrap.'],
+ ['Q8','What are melt loss, fuel, power and line uptime per MT today?','Each 0.5 point of melt loss is worth ~₹1,600/MT.','Converts the operations levers from ranges into targets.'],
+ ['Q9','How is the 3% gross margin defined: before or after freight, power, labour and finance?','The 8–10% target must be measured the same way.','Recalibrates every margin comparison in this case.']]],
+['Money and risk',[
+ ['Q10','What are receivable days, bad debts over three years and the share of sales on LC or advance?','Working capital is the largest cash need of the new line.','Sets credit policy and the financing plan.'],
+ ['Q11','How do we price and hedge metal risk today, and what did the June–December 2026 LME fall cost us?','A 26% price swing can erase a year of margin.','Decides the hedging policy and price-variation terms.'],
+ ['Q12','What capex budget, debt headroom and payback does the board accept? Is ~₹300 cr peak funding including working capital feasible?','The DPR needs ₹124 cr of plant and ₹193 cr of working capital.','Sets phasing, gates and whether HTLS waits.'],
+ ['Q13','Are we eligible for RIPS (Rajasthan), MSE or other incentives?','Incentives lower effective capex and interest cost.','Improves IRR; may shift the plant location decision.']]],
+['Market access and strategy',[
+ ['Q14','Which vendor approvals and valid type tests do we hold (POWERGRID, state transcos, EPC lists)?','Approvals are the moat and the longest lead item.','Sets the Year-1 revenue ramp.'],
+ ['Q15','Which EPCs and utilities do we already sell to, and at what level?','The sales engine starts from existing relationships.','Prioritises the named-account list.'],
+ ['Q16','Is the 8–10% target for this line or the group? Is EBITDA or return on capital the real measure?','Decides between volume and premium mix.','May favour a smaller, higher-margin line.'],
+ ['Q17','Would we take a technology partner or joint venture for HTLS, and do we want exports?','HTLS designs are often licensed; exports need IEC/EN type tests.','Defines the Gate 2 route and export timing.'],
+ ['Q18','Who will own the new line\'s P&L, and which decisions will the Founder\'s Office own?','Execution depends on clear ownership.','Shapes the 90-day plan and my role in it.']]]];
+$('#qlist').innerHTML=QS.map(g=>`<div class="qgrp"><div class="cgh"><h3>${g[0]}</h3><span>${g[1].length} question${g[1].length>1?'s':''}</span></div>${g[1].map(q=>`<div class="qrow rv${q[4]?' key':''}"><span class="k">${q[0]}</span><h4>${q[1]}</h4><div><span class="lbl">Why it matters</span><p>${q[2]}</p></div><div><span class="lbl">If answered</span><p>${q[3]}</p></div></div>`).join('')}</div>`).join('');
+
+document.querySelectorAll('[data-img]').forEach(e=>{e.src=img(e.dataset.img)});
+
+
+const CG=[['Market and demand constraints','4 constraints',[
+ ['C01','hi','Open-market demand is capped at ~2,500 MT/month','The North India rod market is small, and selling more means extending credit to riskier private buyers.','Create captive demand: 1,350 MT/month of rod into conductors by Year 3, with open-market sales held at ~1,650 MT/month.','New line'],
+ ['C02','hi','Buyers treat EC rod as a commodity','Every producer meets the same specification, so buyers switch on price alone.','Sell measurable outcomes: capacity per km, line losses and sag. HTLS loss savings can repay the premium in about four years.','New line'],
+ ['C03','md','Thin margins confine sales to North India','Long-haul freight of ₹4–5k/MT absorbs about half of the ₹10k/MT rod margin.','Higher margin per tonne reduces freight to 5–11% of gross profit; Bapi\'s Rajasthan location becomes an advantage.','New line'],
+ ['C04','md','Wire rod cannot be exported competitively','Indian metal is priced at import parity, including 7.5% customs duty on primary aluminium.','Export value-added conductors instead of rod, using Advance Authorisation to keep duty out of export costs.','Trade policy']]],
+['Financial constraints','4 constraints',[
+ ['C05','hi','A ~3% gross margin leaves no buffer','Rod prices are set by NALCO, Hindalco and Vedanta lists; conversion value is minimal.','Shift value to alloy rod and engineered conductors earning 9–18%; lock the rod margin with metal-linked pricing and hedges.','New line + finance'],
+ ['C06','hi','Aluminium prices are highly volatile','LME moved 26% between June and December 2026; cash-to-3M backwardation reached a 19-year high.','Place ≥90% of the conductor order book on price-variation terms and hedge fixed-price orders back-to-back.','Finance'],
+ ['C07','hi','Rod growth depends on riskier private credit','The long tail of small wire drawers buys on open credit with limited security.','Sell the new line to creditworthy buyers on LC and milestone terms; move the rod tail to TReDS or LC-only.','Commercial policy'],
+ ['C08','md','Remelting carries a cost disadvantage','Primary producers cast rod directly from molten metal (our inference on industry structure).','Compete on alloy grades and specification, capturing the ₹7–9k/MT alloy rod premium in-house.','New line']]],
+['Structural and strategic constraints','4 constraints',[
+ ['C09','hi','Low barriers to entry in rod and plain conductors','Conventional conductor capacity costs only ~₹25k per annual tonne to add.','Compete where time is the barrier: alloy metallurgy, type tests, utility approvals and field track record.','New line'],
+ ['C10','md','US tariffs and the EU carbon border tax restrict key markets','US Section 232 applies 50% on full customs value; EU CBAM default for Indian wire is 2.85 tCO₂e/t.','Exclude the US; enter the EU only with verified low-carbon metal; focus on SAARC, GCC and Africa.','Market selection'],
+ ['C11','md','Limited capability in premium conductors','Existing AAC/AAAC/ACSR capability, but no AL59, HTLS or line-engineering track record.','Hire a conductor head and two application engineers in month 1; secure a non-exclusive HTLS technology partner.','Organisation'],
+ ['C12','md','Mandate to commit to a single line for five years','Spreading capital and management attention across products stalls execution.','One line with three tiers on shared assets; adjacent opportunities are gated behind Year-3 results.','Governance']]]];
+$('#cons').innerHTML=CG.map(g=>`<div class="cgrp"><div class="cgh rv"><h3>${g[0]}</h3><span>${g[1]}</span></div><div class="grid g4">${g[2].map((c,i)=>`<div class="cn rv ${['','d1','d2','d3'][i]}"><div class="cn-h"><span class="cn-id">${c[0]}</span><span class="sev ${c[1]}">${c[1]=='hi'?'High impact':'Medium impact'}</span></div><h4>${c[2]}</h4><div class="cn-b"><span class="lbl">Why it binds</span><p>${c[3]}</p></div><div class="cn-r"><span class="lbl">Our response</span><p>${c[4]}</p><span class="by">Addressed by: ${c[5]}</span></div></div>`).join('')}</div></div>`).join('');
+
+(function(){const s=$('#chProd'),Wd=620,H=290,L=56,R=10,T=24,B=32,yr=['Y1','Y2','Y3','Y4','Y5'],A=[3402,5702,6474,6221,6221],Bv=[828,3406,8047,9650,10596],Cv=[306,1260,2976,3569,3919],cap=[12000,12000,22000,22000,22000],mx=24000,y=v=>T+(1-v/mx)*(H-T-B),bw=(Wd-L-R)/5;
+ [0,6000,12000,18000,24000].forEach(v=>{el('line',{x1:L,x2:Wd-R,y1:y(v),y2:y(v),class:'ax'},s);el('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},s).textContent=fmt(v)});
+ let pts=[];
+ yr.forEach((n,i)=>{const x=L+i*bw+bw*.2,w=bw*.6,g=el('g',{class:'grow',style:`transition-delay:${i*.12}s`},s);let b0=0;
+  [[A[i],'#6B6B70'],[Bv[i],'#C8102E'],[Cv[i],'#140709']].forEach(q=>{el('rect',{x,y:y(b0+q[0]),width:w,height:y(b0)-y(b0+q[0])-1,fill:q[1],rx:5},g);b0+=q[0]});
+  el('text',{x:x+w/2,y:y(b0)-8,'text-anchor':'middle',style:'fill:#140709;font-weight:800;font-size:13.5px'},s).textContent=fmt(b0);
+  el('text',{x:x+w/2,y:H-8,'text-anchor':'middle',style:'font-weight:700'},s).textContent=n;
+  pts.push([L+i*bw,y(cap[i])],[L+(i+1)*bw,y(cap[i])])});
+ el('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' '),fill:'none',stroke:'#F5A524','stroke-width':3,'stroke-dasharray':'8 5'},s);
+ el('text',{x:L+6,y:y(12000)-8,style:'fill:#9A5B00;font-weight:800'},s).textContent='Capacity 12,000';
+ el('text',{x:L+2*bw+6,y:y(22000)-8,style:'fill:#9A5B00;font-weight:800'},s).textContent='Capacity 22,000';})();
+
+(function(){const s=$('#chRev'),Wd=640,H=290,L=50,R=44,T=24,B=32,yr=['Today','Y1','Y2','Y3','Y4','Y5'],rod=[713,713,693,653,634,634],ln=[0,174,413,721,808,865],gp=[21.4,37.1,64.4,104.7,117.1,125.2],y=v=>T+(1-v/1600)*(H-T-B),y2=v=>T+(1-v/160)*(H-T-B),bw=(Wd-L-R)/6;
+ [0,400,800,1200,1600].forEach(v=>{el('line',{x1:L,x2:Wd-R,y1:y(v),y2:y(v),class:'ax'},s);el('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},s).textContent=fmt(v)});
+ [0,40,80,120,160].forEach(v=>el('text',{x:Wd-R+6,y:y2(v)+4,style:'fill:#FFD3A1'},s).textContent=v);
+ const pts=[];
+ yr.forEach((n,i)=>{const x=L+i*bw+bw*.18,w=bw*.64,g=el('g',{class:'grow',style:`transition-delay:${i*.12}s`},s);
+  el('rect',{x,y:y(rod[i]),width:w,height:y(0)-y(rod[i]),fill:'#6B6B70',rx:6},g);if(ln[i])el('rect',{x,y:y(rod[i]+ln[i]),width:w,height:y(rod[i])-y(rod[i]+ln[i])-2,fill:'#FF4D6A',rx:6},g);
+  el('text',{x:x+w/2,y:y(rod[i]+ln[i])-8,'text-anchor':'middle',style:'fill:#fff;font-weight:800;font-size:13.5px'},s).textContent='₹'+fmt(rod[i]+ln[i]);
+  el('text',{x:x+w/2,y:H-8,'text-anchor':'middle',style:i==3?'fill:#FF8A9A;font-weight:800':'font-weight:700'},s).textContent=n;pts.push([x+w/2,y2(gp[i])])});
+ el('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' '),fill:'none',stroke:'#FFD3A1','stroke-width':3,class:'draw'},s);
+ pts.forEach((p,i)=>{el('circle',{cx:p[0],cy:p[1],r:5,fill:'#140709',stroke:'#FFD3A1','stroke-width':3},s);el('text',{x:p[0]+8,y:p[1]+16,style:'fill:#FFD3A1;font-weight:800;font-size:12px'},s).textContent=gp[i].toFixed(0)});})();
+
+const O=[['3/33/ACSR_and_ACCC.JPG','High-performance conductors (AL59 + HTLS)','ffhhff','Apar premium mix 45.8% → EBITDA ₹43k–53k/MT','y','Recommend'],
+['b/bd/Sample_cross-section_of_high_tension_power_%28pylon%29_line.jpg','Plain ACSR / AAC only (current line)','fnnhfh','Already made at Bapi; L1 tenders; ₹25k/t capex invites rivals','l','Keep ≤35%'],
+['f/f9/USSR_aluminium_cable.JPG','LT/HT aluminium power cables','hhnfnn','Brand game vs Polycab/KEI; UltraTech entering','n','Reject'],
+['6/6d/Overhead_power_line_stringing_CA_2013.jpg','AB cable / covered conductor (AB cable current)','nhnhhh','RDSS-led; discom payment risk; low Al per km','l','Phase 2'],
+['7/7c/Enamelled_copper_wire_%286032437746%29.jpg','Round enamelled Al wire','hnnfhf','~500 units at ~60% use; 4–6% margins','n','Reject'],
+['1/18/Winding_transformer_coils_LCCN2016850643.jpg','Transformer conductors (PICC, strip, CTC)','nfffhf','~3x profit/ton, but 15–18 kt beats leader VMI (25 ktpa)','l','Phase 2'],
+['e/e4/DillingenAluminiumSchrott.jpg','Welding / fastener / metallising wire','nfffff','High margin, a few hundred MT/mo at most','l','Niche add-on'],
+['8/8a/230kV_substation_busbars.jpg','Conform busbars + flat products','nfhfhh','BESS, data centres, switchgear; market forming','l','Phase 3'],
+['a/a0/Distribution_transformer_in_Japan_01.jpg','Copper-clad / bimetal wire','nhnhhn','Needs copper; quality stigma','n','Reject']];
+$('#opt').innerHTML=O.map((o,i)=>`<tr class="${i?'':'win'}"><td><span class="opt"><img src="${img(o[0])}" alt="">${o[1]}</span></td>${[...o[2]].map(c=>`<td class="c"><span class="sc ${c}"></span></td>`).join('')}<td style="font-size:15px;color:var(--muted)">${o[3]}</td><td><span class="vd ${o[4]}">${o[5]}</span></td></tr>`).join('');
+
+const I=[['1/18/Winding_transformer_coils_LCCN2016850643.jpg','Phase 2','Al transformer conductors','PICC, enamelled strip, Al-CTC. Copper at $12,195/t vs Al at $2,980/t keeps OEMs switching.',['Rod 300–500 MT/mo','GP 10–14%']],
+['6/6d/Overhead_power_line_stringing_CA_2013.jpg','Phase 2','Covered conductor + AB cable','Hill and forest feeders where trees trip lines. RDSS-funded. LC only.',['Rod 100–200 MT/mo','GP 8–11%']],
+['2/2d/Aluminum_ingots_at_Norwegian_Aluminium_Company.jpg','Phase 2','Alloy rod as a product','Sell AL59, 6201, Al-Zr rod to other conductor makers at a ₹7–9k/MT premium.',['Re-mix open sales','GP 5–6%']],
+['3/33/ACSR_and_ACCC.JPG','Phase 2','Testing lab as a service','NABL conductor tests for small makers facing IS 398-2:2025.',['Capex: built','Market intel']],
+['8/8a/230kV_substation_busbars.jpg','Phase 3','Conform busbars','Rod-fed extrusion for switchgear, inverters and substations.',['Rod 200–400 MT/mo','GP 10–15%']],
+['d/d5/Virginia_Tech_-_data_center.jpg','Phase 3','Data centre + BESS power','Busbar trunking and flat conductors for AI data halls and battery yards.',['New load','Export-ready']],
+['e/e4/DillingenAluminiumSchrott.jpg','Phase 3','Closed-loop recycling','Buy back old ACSR from our jobs, remelt to low-carbon rod. Unlocks the EU.',['Cuts metal cost','CBAM-grade']],
+['f/f6/Container_Ship.jpg','Phase 3','GCC stocking hub','Bonded conductor stock in a UAE free zone for GCC and East Africa.',['Exports 30%+','Fast lead time']]];
+$('#ideas').innerHTML=I.map((x,i)=>`<div class="card ic idea rv ${['','d1','d2','d3'][i%4]}"><div class="im" style="height:160px"><img src="${img(x[0])}" alt="" loading="lazy"><span class="tag ${x[1]=='Phase 3'?'k':''}">${x[1]}</span></div><div class="bd"><h3>${x[2]}</h3><p>${x[3]}</p><div class="m">${x[4].map(m=>`<span>${m}</span>`).join('')}</div></div></div>`).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll('[data-count]').forEach(countUp);t.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(t)}),{threshold:.12});
+function countUp(n){if(n._d)return;n._d=1;const to=+n.dataset.count,dec=+(n.dataset.dec||0),t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-p,3);n.textContent=fmt(to*e,dec);if(p<1)requestAnimationFrame(f)})(t0)}
+$$('.rv,.rl,.rs,.chart,.moat,.funnel').forEach(x=>io.observe(x));
+setTimeout(()=>$$('.hstats [data-count]').forEach(countUp),700);
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.glow');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+const secs=$$('section[id]');let last='';
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});if(cur!==last){last=cur;$$('#links a').forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);if(on){const L=$('#links');L.scrollTo({left:a.offsetLeft-L.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}})}},{passive:true});
+
+const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
+function calc(){const p=+$('#ip').value,v=+$('#iv').value,g=+$('#ig').value,d=+$('#id').value,s=+$('#is').value;
+ $('#lp').textContent='₹'+p+'/kg';$('#lv').textContent=fmt(v)+' MT';$('#lg').textContent=g.toFixed(1)+'%';$('#ld').textContent=d+' days';$('#ls').textContent=(s>0?'+':'')+s+'%';
+ const rm=v*p/1e4,ry=rm*12,gp=ry*g/100,inv=v*(d/30)*p*1000*s/100/1e7;
+ $('#oRm').textContent=fmt(rm,1);$('#oRy').textContent=fmt(ry);$('#oG').textContent=fmt(gp,1);$('#oGt').textContent=fmt(p*10*g);$('#oI').textContent=(inv>0?'+':'')+fmt(inv,1);$('#oP').textContent=fmt(Math.abs(inv)/(gp/12),1);
+ ['#ip','#iv','#ig','#id','#is'].forEach(i=>fill($(i)))}
+['#ip','#iv','#ig','#id','#is'].forEach(i=>$(i).addEventListener('input',calc));calc();
+function mix(){const s=+$('#im').value/100,T=17500,h=.27,c=T*(1-s),a=T*s*(1-h),t=T*s*h;const R=(c*3.65+a*3.95+t*5.6)/100,G=(c*3.65*.045+a*3.95*.10+t*5.6*.16)/100,pc=G/R*100,ok=pc>=8;
+ $('#lm').textContent=Math.round(s*100)+'%';$('#mG').textContent=pc.toFixed(1)+'%';$('#mC').textContent='₹'+fmt(G);$('#mV').textContent=ok?(pc>10.5?'Above':'Meets'):'Misses';
+ $('#mVb').style.background=ok?'#140709':'#FFD3A1';$('#mV').style.color=ok?'#2BE3A6':'#7A0A1C';$('#mVb').querySelector('span').style.color=ok?'#CDB7BC':'#7A0A1C';fill($('#im'))}
+$('#im').addEventListener('input',mix);mix();
+
+(function(){const s=$('#chPrice'),Wd=620,H=270,L=50,R=50,T=20,B=30,x=m=>L+(m/12)*(Wd-L-R);
+ const lme=[[0,2990,'Dec-25'],[3.5,3636],[4.85,3682],[5.03,3787.5,'Jun peak $3,788'],[7.35,3337],[8.25,3310],[10.9,2868],[11.3,2811,'$2,811']],rod=[[2.6,367.85],[3.95,417.25],[8.95,369.05],[9.2,365.75],[10.1,350.1],[11.1,332.65]];
+ const y1=v=>T+(1-(v-2600)/(3900-2600))*(H-T-B),y2=v=>T+(1-(v-300)/(440-300))*(H-T-B);
+ el('rect',{x:x(4.4),y:T,width:x(6.2)-x(4.4),height:H-T-B,fill:'#FBECEE',rx:8},s);el('text',{x:x(5.3),y:H-B-8,'text-anchor':'middle',style:'fill:#C8102E;font-weight:800'},s).textContent='Hormuz shock';
+ [2800,3100,3400,3700].forEach(v=>{el('line',{x1:L,x2:Wd-R,y1:y1(v),y2:y1(v),class:'ax'},s);el('text',{x:L-6,y:y1(v)+4,'text-anchor':'end'},s).textContent='$'+fmt(v)});
+ [320,360,400,440].forEach(v=>el('text',{x:Wd-R+6,y:y2(v)+4},s).textContent='₹'+v);
+ ['Dec','Feb','Apr','Jun','Aug','Oct','Dec'].forEach((m,i)=>el('text',{x:x(i*2),y:H-6,'text-anchor':'middle'},s).textContent=m);
+ const path=(p,f)=>p.map((q,i)=>(i?'L':'M')+x(q[0]).toFixed(1)+' '+f(q[1]).toFixed(1)).join(' ');
+ el('path',{d:path(lme,y1)+` L${x(11.3)} ${H-B} L${x(0)} ${H-B}Z`,fill:'rgba(200,16,46,.07)'},s);
+ el('path',{d:path(lme,y1),fill:'none',stroke:'#C8102E','stroke-width':3.5,'stroke-linejoin':'round',class:'draw'},s);
+ el('path',{d:path(rod,y2),fill:'none',stroke:'#140709','stroke-width':2.2,'stroke-dasharray':'6 5'},s);
+ lme.forEach(p=>{el('circle',{cx:x(p[0]),cy:y1(p[1]),r:5,fill:'#fff',stroke:'#C8102E','stroke-width':3},s);if(p[2])el('text',{x:x(p[0])+(p[0]>10?-10:8),y:y1(p[1])+(p[0]>10?-14:-10),'text-anchor':p[0]>10?'end':'start',style:'fill:#140709;font-weight:800;font-size:13px'},s).textContent=p[2]});
+ rod.forEach(p=>el('rect',{x:x(p[0])-4,y:y2(p[1])-4,width:8,height:8,rx:2,fill:'#140709'},s));
+ el('text',{x:x(3.95)+8,y:y2(417.25)+5,style:'fill:#140709;font-weight:800;font-size:13px'},s).textContent='₹417/kg';
+ el('text',{x:x(11.1)-8,y:y2(332.65)+20,'text-anchor':'end',style:'fill:#140709;font-weight:800;font-size:13px'},s).textContent='₹333/kg';})();
+
+(function(){const s=$('#chDonut'),d=[[40,'#C8102E'],[20,'#FF4D6A'],[15,'#FFB36B'],[25,'#140709']],r=96,c=2*Math.PI*r;let off=0;
+ d.forEach(q=>{const len=c*q[0]/100,a=el('circle',{cx:130,cy:130,r,fill:'none',stroke:q[1],'stroke-width':40,'stroke-dasharray':`${len-3} ${c}`,'stroke-dashoffset':len,transform:'rotate(-90 130 130)',class:'arc'},s);a.dataset.t=-off;off+=len});
+ el('text',{x:130,y:126,'text-anchor':'middle',style:'font-family:Unbounded;font-weight:800;font-size:28px;fill:#140709'},s).textContent='100%';
+ el('text',{x:130,y:150,'text-anchor':'middle',style:'font-size:13px;font-weight:700'},s).textContent='LC or funded';
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){s.querySelectorAll('.arc').forEach((a,i)=>setTimeout(()=>a.setAttribute('stroke-dashoffset',a.dataset.t),i*220));o.disconnect()}}),{threshold:.3}).observe(s);})();
+
+(function(){const s=$('#chFreight'),d=[['Rod (today)',9900],['Tier A ACSR',16400],['Tier B AL59',39500],['Tier C HTLS',89600]],L=110,Wd=560,bh=32,g=14,mx=Wd-L-80;
+ d.forEach((r,i)=>{const pc=4450/r[1]*100,y=6+i*(bh+g),w=mx*pc/50;el('text',{x:L-10,y:y+21,'text-anchor':'end',style:'fill:#140709;font-weight:700;font-size:13.5px'},s).textContent=r[0];
+ el('rect',{x:L,y,width:mx,height:bh,fill:'#F6EFEA',rx:10},s);el('rect',{x:L,y,width:w,height:bh,fill:i?'#C8102E':'#140709',rx:10,class:'growx'},s);
+ el('text',{x:L+w+8,y:y+21,style:'fill:#140709;font-weight:800;font-size:15px'},s).textContent=pc.toFixed(0)+'%'});})();
+
+(function(){const s=$('#chRamp'),Wd=600,H=280,L=46,R=10,T=26,B=32,yr=['Today','Y1','Y2','Y3','Y4','Y5'],op=[1800,1800,1750,1650,1600,1600],cp=[0,350,800,1350,1500,1700],y=v=>T+(1-v/4300)*(H-T-B),bw=(Wd-L-R)/6;
+ [0,1000,2000,3000,4300].forEach(v=>{el('line',{x1:L,x2:Wd-R,y1:y(v),y2:y(v),class:'ax'},s);el('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},s).textContent=fmt(v)});
+ yr.forEach((n,i)=>{const x=L+i*bw+bw*.18,w=bw*.64,g=el('g',{class:'grow',style:`transition-delay:${i*.12}s`},s);
+  el('rect',{x,y:y(op[i]),width:w,height:y(0)-y(op[i]),fill:'#6B6B70',rx:6},g);if(cp[i])el('rect',{x,y:y(op[i]+cp[i]),width:w,height:y(op[i])-y(op[i]+cp[i])-2,fill:'#FF4D6A',rx:6},g);
+  el('text',{x:x+w/2,y:y(op[i]+cp[i])-8,'text-anchor':'middle',style:'fill:#fff;font-weight:800;font-size:13.5px'},s).textContent=fmt(op[i]+cp[i]);
+  el('text',{x:x+w/2,y:H-8,'text-anchor':'middle',style:i==3?'fill:#FF8A9A;font-weight:800':'font-weight:700'},s).textContent=n});
+ el('line',{x1:L,x2:Wd-R,y1:y(2500),y2:y(2500),stroke:'#fff','stroke-width':2,'stroke-dasharray':'7 5'},s);el('line',{x1:L,x2:Wd-R,y1:y(3000),y2:y(3000),stroke:'#FFD3A1','stroke-width':2.5},s);
+ el('text',{x:L+6,y:y(2500)-6,style:'fill:#fff;font-weight:800'},s).textContent='2,500 ceiling';el('text',{x:L+6,y:y(3000)-6,style:'fill:#FFD3A1;font-weight:800'},s).textContent='3,000 target';})();
+
+(function(){const s=$('#chBridge'),Wd=600,H=280,L=36,R=10,T=26,B=34,d=[['Today',21.4,1],['Rod vol',14.2],['Tier A',10.7],['Tier B',31.6],['Tier C',26.9],['Year 3',104.8,1]],y=v=>T+(1-v/115)*(H-T-B),bw=(Wd-L-R)/6;let run=0;
+ const df=el('defs',{},s),lg=el('linearGradient',{id:'gb',x1:0,y1:0,x2:0,y2:1},df);el('stop',{offset:0,'stop-color':'#FFD3A1'},lg);el('stop',{offset:1,'stop-color':'#FF4D6A'},lg);
+ [0,25,50,75,100].forEach(v=>{el('line',{x1:L,x2:Wd-R,y1:y(v),y2:y(v),class:'ax'},s);el('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},s).textContent=v});
+ d.forEach((r,i)=>{const x=L+i*bw+bw*.16,w=bw*.68;let a,b,c;if(r[2]){a=0;b=r[1];c=i?'url(#gb)':'#6B6B70';run=r[1]}else{a=run;b=run+r[1];run=b;c='#FF4D6A'}
+  const g=el('g',{class:'grow',style:`transition-delay:${i*.15}s`},s);el('rect',{x,y:y(b),width:w,height:y(a)-y(b),fill:c,rx:6},g);
+  el('text',{x:x+w/2,y:y(b)-8,'text-anchor':'middle',style:'fill:#fff;font-weight:800;font-size:13.5px'},s).textContent=(r[2]?'₹':'+')+r[1].toFixed(1);
+  el('text',{x:x+w/2,y:H-10,'text-anchor':'middle',style:'font-weight:700'},s).textContent=r[0];
+  if(i<5)el('line',{x1:x+w,x2:x+bw,y1:y(run),y2:y(run),stroke:'rgba(255,255,255,.3)','stroke-dasharray':'3 3'},s)});})();
+
+(function(){const s=$('#chCapex'),d=[['Alloy rod upgrade',15,25],['Drawing + stranding',45,65],['HTLS lines + lab',20,35],['Buildings',15,25],['Working capital',140,190]],L=140,Wd=400,mx=200,x=v=>L+v/mx*(Wd-L-40);
+ d.forEach((r,i)=>{const y=6+i*36;el('text',{x:L-10,y:y+16,'text-anchor':'end',style:'font-weight:700;font-size:13px'},s).textContent=r[0];
+  el('rect',{x:L,y:y+4,width:Wd-L-40,height:16,fill:'rgba(255,255,255,.07)',rx:8},s);el('rect',{x:L,y:y+4,width:x(r[2])-L,height:16,fill:i==4?'#FFD3A1':'#FF4D6A',rx:8,class:'growx'},s);el('rect',{x:L,y:y+4,width:x(r[1])-L,height:16,fill:i==4?'#6B6B70':'rgba(120,20,40,.9)',rx:8,class:'growx'},s);
+  el('text',{x:x(r[2])+6,y:y+17,style:'fill:#fff;font-weight:800;font-size:12.5px'},s).textContent=r[1]+'–'+r[2]});})();
+</script>
+</body>
+</html>

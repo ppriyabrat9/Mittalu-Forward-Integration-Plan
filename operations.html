@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rod Operations Deep Dive | Mittalu Grid</title>
+<meta name="description" content="Cost map, process flow, bottlenecks and margin levers for Mittalu's aluminium wire rod business.">
+<meta name="theme-color" content="#140709">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="prog"></div>
+<nav class="nav">
+  <a class="brand lg" href="index.html"><img class="logo" src="assets/mittalu-logo-light.png" alt="Mittalu"><span class="ptag">Forward Integration Plan</span></a>
+  <div class="links" id="links">
+    <a href="#flow"><i>01</i>Process</a><a href="#inputs"><i>02</i>Raw material</a><a href="#cost"><i>03</i>Cost per tonne</a><a href="#leaks"><i>04</i>Bottlenecks</a><a href="#levers"><i>05</i>Levers</a><a href="#capex"><i>06</i>Capex</a><a href="#plan"><i>07</i>90 days</a>
+  </div>
+  <a class="home" href="index.html">← Main case</a>
+</nav>
+
+<header class="phero">
+  <div class="bg" data-img="2/2d/Aluminum_ingots_at_Norwegian_Aluminium_Company.jpg"></div>
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">Main case</a> / Deep dive 1 · Operations</span>
+    <h1>The rod business today: <span class="grad">where the 3% margin leaks.</span></h1>
+    <p class="sub">A wire rod plant buys aluminium, melts it, casts it and rolls it into a 9.5 mm coil. At December 2026 list prices, the gap between buying an ingot and selling a rod is only <b>₹8,750 per tonne</b>. Every tonne of metal lost as dross, every extra litre of fuel and every day of idle stock comes out of that gap. This page maps the full cost, the process and the fixes. From the brief: two plants (Plant A 1,800 and Plant B 2,500 MT/month), 1,800 MT/month produced, ~3% gross margin.</p>
+    <div class="pstats">
+      <div class="hs"><div class="v num">₹<span data-count="8750">0</span></div><div class="l">Ingot-to-rod list spread per MT (Hindalco, 11 Dec 2026)</div></div>
+      <div class="hs"><div class="v num">₹<span data-count="6500">0</span></div><div class="l">Cost of a 2% melt loss per MT of rod</div></div>
+      <div class="hs"><div class="v num"><span data-count="4.1" data-dec="1">0</span>–5.3<small>%</small></div><div class="l">Gross margin reachable with operating fixes alone</div></div>
+      <div class="hs"><div class="v num">₹<span data-count="8">0</span>–16<small>cr/yr</small></div><div class="l">Extra gross profit at 1,800 MT/month</div></div>
+    </div>
+    <div class="toc"><a href="conductors.html">Conductor guide →</a><a href="dpr.html">Conductor capex DPR →</a><a href="sales-engine.html">GTM and sales plan →</a></div>
+  </div>
+</header>
+
+<section class="band" id="flow">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">01</span><div><span class="eye">Process flow</span><h2>How a tonne of metal becomes <em>a coil of wire rod.</em></h2></div><p>Eight steps. Steps 2 to 4 decide most of the controllable cost: how much metal is lost, how much fuel is burned and whether the rod meets its conductivity grade.</p></div>
+    <div class="pflow">
+      <div class="pf rv"><div class="ix">1</div><h4>Metal in</h4><p>Ingots, sows or T-bars from NALCO, Hindalco, Vedanta, plus sorted scrap.</p><div class="lk">Leak: buying at list, no blend control</div></div>
+      <div class="pf rv d1"><div class="ix">2</div><h4>Melting furnace</h4><p>Gas, LPG or oil-fired furnace melts solid metal at about 750°C.</p><div class="lk">Leak: dross and flue heat</div></div>
+      <div class="pf rv d2"><div class="ix">3</div><h4>Holding and alloying</h4><p>Metal is held at temperature; boron or Mg/Si added for EC or alloy grades.</p><div class="lk">Leak: wrong chemistry, off-grade rod</div></div>
+      <div class="pf rv d3"><div class="ix">4</div><h4>Degas and filter</h4><p>Hydrogen and oxide particles removed so the rod does not break when drawn.</p><div class="lk">Leak: wire breaks at the customer</div></div>
+      <div class="pf rv"><div class="ix">5</div><h4>Casting wheel</h4><p>A rotating copper wheel (Properzi-type) casts a continuous bar.</p><div class="lk">Leak: stoppages, restarts</div></div>
+      <div class="pf rv d1"><div class="ix">6</div><h4>Rolling mill</h4><p>Hot bar passes through roll stands down to 9.5 mm or 12 mm rod.</p><div class="lk">Leak: roll changes, power</div></div>
+      <div class="pf rv d2"><div class="ix">7</div><h4>Quench and coil</h4><p>Rod is cooled, cleaned, waxed and wound into 1–2 MT coils.</p><div class="lk">Leak: surface defects, scrap ends</div></div>
+      <div class="pf rv d3"><div class="ix">8</div><h4>Test and dispatch</h4><p>Conductivity (% IACS), strength and elongation checked against IS 5484.</p><div class="lk">Leak: grade downgrades, credit sales</div></div>
+    </div>
+    <div class="jar rv" style="margin-top:18px">
+      <div class="jg"><b>CCR</b>Continuous casting and rolling: steps 5 to 7 run as one non-stop line. Most Indian rod producers use it; this page assumes Mittalu does too.</div>
+      <div class="jg"><b>Dross</b>The oxide skin skimmed off molten aluminium. It traps good metal, so every tonne of dross is lost money.</div>
+      <div class="jg"><b>% IACS</b>Conductivity versus pure annealed copper (100%). EC rod must reach at least 61.0%; CG rod sits below it.</div>
+      <div class="jg"><b>EC vs CG</b>Electrical Conductor grade (for cables and conductors) versus Commercial Grade (for general wire). EC sells at a small premium.</div>
+      <div class="jg"><b>Melt loss</b>Metal in minus good metal out, as a share of metal in. Industry should-cost models use about 2% (range 1.5–3%).</div>
+      <div class="jg"><b>OEE</b>Overall equipment effectiveness: how much of the line's possible output actually becomes saleable rod.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="inputs">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">02</span><div><span class="eye">Raw material map</span><h2>Ingots and scrap feed a rod mill. <em>Billets and slabs do not.</em></h2></div><p>Raw metal is about 94% of the cost of a rod. The question is not only what it costs but which form is bought, from whom and in what blend.</p></div>
+    <div class="grid g2">
+      <div class="card rv">
+        <h3>December 2026 list prices (₹ per MT, ex-works)</h3>
+        <table class="mini"><thead><tr><th>Input / product</th><th>Use</th><th class="r">₹/MT</th></tr></thead><tbody>
+          <tr><td>EC grade ingot/sow P1020 (99.7%)</td><td>Rod feed</td><td class="r">3,22,750</td></tr>
+          <tr><td>CG ingot (99.5%)</td><td>Rod feed</td><td class="r">3,22,250</td></tr>
+          <tr><td>High purity ingot P0406</td><td>Rod feed</td><td class="r">3,24,250</td></tr>
+          <tr><td>Billet AA6063, 7–9 inch</td><td>Extrusion, not rod</td><td class="r">3,40,350</td></tr>
+          <tr class="hl"><td>EC wire rod 9.5 mm (Hindalco)</td><td>Our product</td><td class="r">3,31,500</td></tr>
+          <tr class="hl"><td>EC wire rod WE10 (NALCO)</td><td>Our product</td><td class="r">3,31,650</td></tr>
+          <tr><td>CG wire rod WC10 (NALCO)</td><td>Our product</td><td class="r">3,30,350</td></tr>
+          <tr><td>6201 alloy rod (Hindalco)</td><td>Premium product</td><td class="r">3,39,250</td></tr>
+          <tr><td>Aluminium wire scrap, Mumbai</td><td>Rod feed</td><td class="r">3,10,000–3,12,000</td></tr>
+          <tr><td>Tense scrap, Mumbai</td><td>Low grade, not for EC rod</td><td class="r">2,25,000–2,33,000</td></tr>
+        </tbody></table>
+        <p class="src">Hindalco primary ready reckoner w.e.f. 11 Dec 2026; NALCO wire rod circular w.e.f. 10 Dec 2026; SMM India scrap assessments, 18–26 Nov 2026. Hindalco offers ₹1,000/MT off for more than 250 MT a month.</p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="card ic rv d1"><div class="im"><img data-img="2/2d/Aluminum_ingots_at_Norwegian_Aluminium_Company.jpg" alt="Aluminium ingots"><span class="tag k">Primary metal</span></div><div class="bd"><h3>Ingots, sows and T-bars</h3><p>Predictable chemistry, easy EC grade. The cost problem: the producer sells rod at only ₹8,750/MT above its own ingot, so a remelter buying ingot at list starts behind.</p></div></div>
+        <div class="card ic rv d2"><div class="im"><img data-img="e/e4/DillingenAluminiumSchrott.jpg" alt="Aluminium scrap"><span class="tag k">Secondary metal</span></div><div class="bd"><h3>Sorted scrap</h3><p>Clean wire scrap trades about ₹11,000–13,000/MT below EC ingot. Mixed grades are far cheaper, but iron and silicon pull conductivity down. A spectrometer and sorting discipline decide how much scrap EC rod can take.</p></div></div>
+        <div class="tldr rv d3"><b>Why not billets or slabs?</b> Billets feed extrusion presses and slabs feed rolling mills for sheet. Both carry casting costs already (billet is ₹17,600/MT above ingot), so buying them to remelt would pay twice for casting. Molten metal delivered hot avoids remelting altogether, but only works next to a smelter.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark2" id="cost">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">03</span><div><span class="eye">Cost per tonne</span><h2>Primary metal at list cannot earn 3%. <em>The margin depends on metal sourcing.</em></h2></div><p>Two cost builds for one tonne of EC rod sold at ₹3,30,000. The left uses primary ingot at list price. The right works backward from the 3% gross margin in the brief.</p></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="card rv">
+        <table class="mini"><thead><tr><th>₹ per MT of rod</th><th class="r">Primary at list</th><th class="r">Implied today</th></tr></thead><tbody>
+          <tr><td>Selling price (EC rod)</td><td class="r">3,30,000</td><td class="r">3,30,000</td></tr>
+          <tr><td>Metal charged, landed</td><td class="r">3,25,700</td><td class="r">3,06,735</td></tr>
+          <tr><td>Melt loss at 2%</td><td class="r">6,514</td><td class="r">6,135</td></tr>
+          <tr><td>Melting fuel (LPG)</td><td class="r">3,120</td><td class="r">3,120</td></tr>
+          <tr><td>Melting labour, flux, refractory</td><td class="r">1,110</td><td class="r">1,110</td></tr>
+          <tr><td>Casting and rolling conversion*</td><td class="r">1,500</td><td class="r">1,500</td></tr>
+          <tr><td>Testing, packing, plant overhead*</td><td class="r">1,500</td><td class="r">1,500</td></tr>
+          <tr class="t"><td>Gross profit per MT</td><td class="r" style="color:var(--hot)">(9,444)</td><td class="r" style="color:#7BE0B8">9,900</td></tr>
+          <tr class="t"><td>Gross margin</td><td class="r" style="color:var(--hot)">−2.9%</td><td class="r" style="color:#7BE0B8">3.0%</td></tr>
+        </tbody></table>
+        <p class="src">Landed primary = Hindalco P1020 ₹3,22,750 − ₹1,000 volume discount + ₹3,950 freight (assumption). Melt loss, fuel and melting conversion per AlCircle should-cost for a 3,000 t/yr tower furnace (LPG ₹65/kg × 48 kg/t). *Assumptions to validate with plant data.</p>
+      </div>
+      <div class="rv d1">
+        <svg class="chart wf" id="chWf" viewBox="0 0 620 330"></svg>
+        <div class="note"><b>What this means:</b> to earn 3%, Mittalu's metal must cost about ₹19,000/MT (≈6%) less than primary ingot at list. That points to a scrap-heavy blend, trader discounts or imported metal. Metal sourcing is therefore the first margin lever, and its real mix is the first operating question for Round 2.</div>
+        <div class="kv" style="margin-top:12px;grid-template-columns:1fr 1fr">
+          <div style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><b>58%</b><span style="color:#CDB7BC">of melting cost is dross (AlCircle, LPG case)</span></div>
+          <div style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><b>~30%</b><span style="color:#CDB7BC">average thermal efficiency of a gas-fired melting furnace (US DOE)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="leaks">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">04</span><div><span class="eye">Bottlenecks</span><h2>Six places where <em>the margin leaks.</em></h2></div><p>Ranked by rupees per tonne at stake. Each is measurable within the first month with a weighbridge, a fuel meter and a heat log.</p></div>
+    <div class="grid g3">
+      <div class="cn rv"><div class="cn-h"><span class="cn-id">B1</span><span class="sev hi">₹1,000–3,500/MT</span></div><h4>Metal is bought as a commodity, not managed as a portfolio</h4><div class="cn-b"><span class="lbl">Symptom</span><p>Single-supplier list buying, little scrap blending science, no forward booking against orders.</p></div><div class="cn-r"><span class="lbl">Root cause</span><p>No metal desk with a daily cost-versus-LME view.</p></div></div>
+      <div class="cn rv d1"><div class="cn-h"><span class="cn-id">B2</span><span class="sev hi">₹1,600/MT per 0.5 pt</span></div><h4>Melt loss above best practice</h4><div class="cn-b"><span class="lbl">Symptom</span><p>Should-cost models assume ~2% (range 1.5–3%). ABB reports that electromagnetic stirring alone cuts dross by about 15%.</p></div><div class="cn-r"><span class="lbl">Root cause</span><p>Wet or oily scrap, over-skimming, no dross press, no heat-wise mass balance.</p></div></div>
+      <div class="cn rv d2"><div class="cn-h"><span class="cn-id">B3</span><span class="sev hi">₹1,400/MT per 15 days</span></div><h4>Working capital carried at 10–11% interest</h4><div class="cn-b"><span class="lbl">Symptom</span><p>Metal stock and open credit to small wire drawers tie up ₹3.3 lakh per tonne.</p></div><div class="cn-r"><span class="lbl">Root cause</span><p>Credit terms set by competition, not by buyer risk.</p></div></div>
+      <div class="cn rv"><div class="cn-h"><span class="cn-id">B4</span><span class="sev md">₹500–1,000/MT</span></div><h4>Grade mix leaves premiums on the table</h4><div class="cn-b"><span class="lbl">Symptom</span><p>NALCO lists EC above CG by ₹1,300/MT; Hindalco lists 6201 alloy rod ₹7,750/MT above EC rod.</p></div><div class="cn-r"><span class="lbl">Root cause</span><p>Chemistry control and buyer approvals for higher grades.</p></div></div>
+      <div class="cn rv d1"><div class="cn-h"><span class="cn-id">B5</span><span class="sev md">₹600–700/MT</span></div><h4>Fuel wasted up the flue</h4><div class="cn-b"><span class="lbl">Symptom</span><p>Gas-fired melting furnaces run at roughly 26–30% thermal efficiency; flue gas carries away 35–50% of the heat.</p></div><div class="cn-r"><span class="lbl">Root cause</span><p>Cold charging, no recuperator, open doors during skimming.</p></div></div>
+      <div class="cn rv d2"><div class="cn-h"><span class="cn-id">B6</span><span class="sev md">₹200–400/MT</span></div><h4>Line stoppages and power cost</h4><div class="cn-b"><span class="lbl">Symptom</span><p>Wheel and roll changes, breakouts and restarts cut output; North Indian industrial power runs about ₹6.5/kWh before charges.</p></div><div class="cn-r"><span class="lbl">Root cause</span><p>No OEE tracking; grid power only.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="levers">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">05</span><div><span class="eye">Optimisation levers</span><h2>Operating fixes can lift gross margin from 3% to about <em>4–5%. Not to 8–10%.</em></h2></div><p>Values per tonne of rod and per year at today's 1,800 MT/month (21,600 MT/year). Ranges reflect plant data we do not yet have.</p></div>
+    <div class="levs">
+      <div class="lev hd"><span>#</span><span>Lever</span><span>How</span><span>₹ per MT</span><span>₹ cr / year</span><span>Confidence</span></div>
+      <div class="lev rv"><span class="k">L1</span><h4>Metal buying desk</h4><p>Volume discount (₹1,000/MT above 250 MT/month), multi-supplier quotes, forward booking against confirmed orders.</p><span class="m">1,000–2,000</span><span class="m">2.2–4.3</span><span class="cf h">High</span></div>
+      <div class="lev rv"><span class="k">L2</span><h4>Scrap blend by spectrometer</h4><p>Each 10 points more sorted wire scrap saves ~₹1,470/MT while holding 61% IACS. Capex ₹0.4–0.8 cr*.</p><span class="m">700–1,470</span><span class="m">1.5–3.2</span><span class="cf m">Medium</span></div>
+      <div class="lev rv"><span class="k">L3</span><h4>Melt loss 2.0% → 1.5%</h4><p>Dry charging, flux practice, electromagnetic stirring (vendor-reported payback under 12 months), dross press, heat-wise mass balance. Capex ₹1–3 cr*.</p><span class="m">800–1,600</span><span class="m">1.7–3.5</span><span class="cf m">Medium</span></div>
+      <div class="lev rv"><span class="k">L4</span><h4>Furnace fuel −20%</h4><p>Recuperative burners, charge preheating, PNG where piped. Capex ₹1–2 cr*.</p><span class="m">400–700</span><span class="m">0.9–1.5</span><span class="cf m">Medium</span></div>
+      <div class="lev rv"><span class="k">L5</span><h4>Grade and alloy mix</h4><p>Shift CG tonnes to EC and add 6201/AL59 alloy rod for conductor buyers.</p><span class="m">500–1,000</span><span class="m">1.1–2.2</span><span class="cf m">Medium</span></div>
+      <div class="lev rv"><span class="k">L6</span><h4>Uptime and power</h4><p>OEE tracking, planned roll changes, open-access or rooftop solar power.</p><span class="m">350–800</span><span class="m">0.8–1.7</span><span class="cf l">Low</span></div>
+      <div class="lev rv" style="border-color:var(--red)"><span class="k">Σ</span><h4>Gross margin levers L1–L6</h4><p>Gross profit rises from ~₹9,900 to ₹13,650–17,470/MT: margin 4.1–5.3%.</p><span class="m">3,750–7,570</span><span class="m">8.1–16.4</span><span class="cf h">Range</span></div>
+      <div class="lev rv"><span class="k">L7</span><h4>Working capital and credit</h4><p>Inventory 30 → 15 days; receivables on LC or TReDS. Improves profit after interest, not gross margin.</p><span class="m">700–1,400</span><span class="m">1.5–3.0</span><span class="cf h">High</span></div>
+      <div class="lev rv"><span class="k">L8</span><h4>Price-risk policy</h4><p>LME-linked selling prices and back-to-back hedges. Protects the margin when LME moves; adds nothing on paper.</p><span class="m">Protect</span><span class="m">n/a</span><span class="cf h">High</span></div>
+    </div>
+    <div class="note rv"><b>Conclusion:</b> worth doing in the first 90 days because the capex is small (₹3–6 cr) and payback is under a year. But even the stretch case leaves the rod business near 5% gross margin, because producers set both the metal price and the rod price. Reaching 8–10% needs the forward line described in the <a href="index.html#line">main case</a>. *Capex figures are planning assumptions pending vendor quotes.</div>
+  </div>
+</section>
+
+<section class="band dark2" id="capex">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">06</span><div><span class="eye">Capex benchmarks</span><h2>Rod capacity is cheap to build. <em>That is why rod stays a commodity.</em></h2></div><p>Capital cost per tonne of annual capacity, from published projects and reports. A new rod mill costs roughly one-sixth of a conductor plant per tonne.</p></div>
+    <div class="grid g2" style="align-items:center">
+      <svg class="chart rv" id="chCap" viewBox="0 0 600 250"></svg>
+      <div class="grid" style="gap:10px">
+        <div class="card rv"><div><h3>DICABS second rod mill, Vadodara</h3><p>AL59 alloy rod, 2,500 MT/month for ₹20 crore (AlCircle, Sep 2025): about ₹6,700 per annual tonne.</p></div></div>
+        <div class="card rv d1"><div><h3>Properzi CCR line sizes</h3><p>1.5–3.5 t/h lines make 7,500–17,500 t/yr of 1350, 6101 and 6201 rod; 4.5–6 t/h lines make 30,000–40,000 t/yr.</p></div></div>
+        <div class="card rv d2"><div><h3>What this means for Mittalu</h3><p>Any rival can add rod capacity for a few crore, so rod margins will stay thin. Spending should go to cost levers first and the conductor line second.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">07</span><div><span class="eye">90-day plan</span><h2>Measure first, <em>then fix, then invest.</em></h2></div><p>The KPIs on the right become the plant's weekly review. Targets are set after the first month of measured data.</p></div>
+    <div class="grid" style="grid-template-columns:2fr 1fr;gap:14px">
+      <div class="phase3">
+        <div class="gp rv"><span class="w">Days 1–30 · Measure</span><h3>Build the baseline</h3><dl><dt>Metal</dt><dd>Heat-wise mass balance: metal in, rod out, dross out.</dd><dt>Energy</dt><dd>Fuel and kWh meters per furnace and line.</dd><dt>Line</dt><dd>OEE log of every stop and its cause.</dd><dt>Money</dt><dd>Inventory and receivable days by buyer.</dd></dl></div>
+        <div class="gp rv d1"><span class="w">Days 31–60 · Quick wins</span><h3>Fix practice</h3><dl><dt>Metal</dt><dd>Volume discount, 3-quote rule, scrap grading.</dd><dt>Melting</dt><dd>Dry charging, skim discipline, door-open limits.</dd><dt>Sales</dt><dd>LME-linked price formula on all new orders.</dd><dt>Credit</dt><dd>Risk tiers; LC or TReDS for the tail.</dd></dl></div>
+        <div class="gp rv d2"><span class="w">Days 61–90 · Invest</span><h3>Approve small capex</h3><dl><dt>Quality</dt><dd>Spectrometer and sorting bay.</dd><dt>Dross</dt><dd>Dross press and stirring trial.</dd><dt>Fuel</dt><dd>Recuperator quote and payback.</dd><dt>Power</dt><dd>Open-access or rooftop solar study.</dd></dl></div>
+      </div>
+      <div class="ns rv d2"><span class="tag w">Weekly KPI board</span><h3>Eight numbers</h3>
+        <div class="met" style="color:#fff"><span style="color:#fff">Melt loss %</span><span style="color:#FFD3A1">target &lt;1.5</span><span style="color:#fff">Fuel per MT</span><span style="color:#FFD3A1">−20%</span><span style="color:#fff">OEE %</span><span style="color:#FFD3A1">+10 pts</span><span style="color:#fff">Metal cost vs LME</span><span style="color:#FFD3A1">₹/MT</span><span style="color:#fff">EC share of output</span><span style="color:#FFD3A1">%</span><span style="color:#fff">Inventory days</span><span style="color:#FFD3A1">15</span><span style="color:#fff">Receivable days</span><span style="color:#FFD3A1">by tier</span><span style="color:#fff">Orders on LME formula</span><span style="color:#FFD3A1">≥90%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid" style="grid-template-columns:1fr 3fr;gap:30px">
+      <div><a class="brand lg" href="index.html"><img class="logo" src="assets/mittalu-logo-light.png" alt="Mittalu"></a><p style="margin-top:14px">Deep dive 1 of 4. Plant-level figures marked * are planning assumptions to be replaced with Mittalu's own data. Prepared by Preetam Priyabrat, December 2026.</p><p style="margin-top:10px"><a href="index.html">Main case</a> · <a href="conductors.html">Conductor guide</a> · <a href="dpr.html">Capex DPR</a> · <a href="sales-engine.html">GTM and sales plan</a></p></div>
+      <div><h4>Sources and downloads</h4><ol>
+        <li><a href="Documents/primary-ready-reckoner-11-december-2026.pdf">Hindalco primary ready reckoner, w.e.f. 11 Dec 2026 (PDF)</a></li>
+        <li><a href="Documents/Wire-rod-10-12-26.pdf">NALCO wire rod price circular, w.e.f. 10 Dec 2026 (PDF)</a></li>
+        <li><a href="Documents/WIRE_ROD_Specification.pdf">NALCO wire rod specifications (PDF)</a></li>
+        <li><a href="https://www.alcircle.com/news/a-should-cost-analysis-of-an-aluminium-tower-furnace-in-india-comparing-the-economics-of-lpg-png-and-electric-energy-sources-121573">AlCircle: should-cost analysis of an aluminium tower furnace in India</a></li>
+        <li><a href="https://www.alcircle.com/news/dicabs-nextgen-ramps-up-vadodara-output-with-second-rod-mill-launch-115694">AlCircle: DICABS Nextgen second rod mill, Sep 2025</a></li>
+        <li><a href="https://news.metal.com/newscontent/MUIHVGLG3AG6VX4GWYKDJOGOFLAS3WZTWC6OTGQ-smm-analysis-indian-adc-12-prices-drop-as-lme-correction-dampens-spot-market-export-offers-decline">SMM: Indian scrap prices, Mumbai, Nov 2026</a></li>
+        <li><a href="https://mercomindia.com/rajasthan-sets-₹6-50-kwh-base-tariff-for-large-industries-voltage-rebates-stay">Mercom India: North Indian large-industry tariffs (Rajasthan ₹6.50/kWh as reference)</a></li>
+        <li><a href="https://cat.engr.uky.edu/sites/cat/files/EnergyEfficiency.pdf">US DOE: energy efficiency in aluminium melting (fact sheet)</a></li>
+        <li><a href="https://khazna.ku.ac.ae/en/publications/performance-of-secondary-aluminum-melting-thermodynamic-analysis-/">Energy (2006): performance of secondary aluminium melting furnaces</a></li>
+        <li><a href="https://www.abb.com/global/en/areas/automation/electromagnetic-stirrers-brakes/aluminium-furnace-ems">ABB: electromagnetic stirring for aluminium furnaces</a></li>
+        <li><a href="https://www.properzi.com/">Properzi: continuous casting and rolling lines for aluminium rod</a></li>
+      </ol></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+(function(){const s=$('#chWf'),Wd=620,H=330,L=44,R=10,T=34,B=48,mx=25000,y=v=>T+(1-v/mx)*(H-T-B);
+ const d=[['Metal spread',23265,1],['Melt loss',-6135],['Fuel',-3120],['Melt other',-1110],['Cast + roll',-1500],['Overhead',-1500],['Gross profit',9900,2]];
+ const bw=(Wd-L-R)/d.length;let run=0;
+ [0,5000,10000,15000,20000,25000].forEach(v=>{el('line',{x1:L,x2:Wd-R,y1:y(v),y2:y(v),class:'ax'},s);el('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},s).textContent=v/1000+'k'});
+ d.forEach((r,i)=>{const x=L+i*bw+bw*.14,w=bw*.72;let a,b,c;
+  if(r[2]){a=0;b=r[1];run=r[1];c=r[2]==1?'#6B6B70':'#18A97B'}else{b=run;a=run+r[1];run=a;c='#FF4D6A'}
+  const g=el('g',{class:'grow',style:`transition-delay:${i*.12}s`},s);el('rect',{x,y:y(b),width:w,height:y(a)-y(b),fill:c,rx:5},g);
+  el('text',{x:x+w/2,y:y(b)-7,'text-anchor':'middle',style:'fill:#fff;font-weight:800;font-size:12px'},s).textContent=(r[2]?'':'−')+fmt(Math.abs(r[1]));
+  el('text',{x:x+w/2,y:H-B+18,'text-anchor':'middle',style:'font-weight:700'},s).textContent=r[0];
+  if(i<d.length-1)el('line',{x1:x+w,x2:x+bw,y1:y(run),y2:y(run),stroke:'rgba(255,255,255,.3)','stroke-dasharray':'3 3'},s)});
+ el('line',{x1:L,x2:Wd-R,y1:y(4300),y2:y(4300),stroke:'#FFD3A1','stroke-width':2,'stroke-dasharray':'7 5'},s);
+ el('text',{x:L+bw+6,y:y(4300)-6,style:'fill:#FFD3A1;font-weight:800'},s).textContent='Spread if bought as primary at list: ₹4,300';
+ el('text',{x:L,y:16,style:'fill:#FFD3A1;font-weight:700'},s).textContent='Price minus metal, then conversion costs: ₹ per MT of EC rod (implied case)';})();
+(function(){const s=$('#chCap'),d=[['Rod mill (DICABS)',6.7,6.7],['Conductor plant, 60k t (Nirmal)',25,25],['Conductor plant, 20k t (IMARC)',40,60],['Conductor DPR, 990 t (NPCS)',47.6,47.6],['Our conductor DPR, 22k t',44,69]],L=230,Wd=600,mx=75,x=v=>L+v/mx*(Wd-L-50);
+ d.forEach((r,i)=>{const y=10+i*46;el('text',{x:L-10,y:y+17,'text-anchor':'end',style:'font-weight:700;font-size:13px;fill:#F6E9EB'},s).textContent=r[0];
+  el('rect',{x:L,y:y+4,width:Wd-L-50,height:18,fill:'rgba(255,255,255,.07)',rx:9},s);
+  el('rect',{x:L,y:y+4,width:x(r[2])-L,height:18,fill:i==0?'#FFD3A1':i==4?'#FF4D6A':'rgba(255,77,106,.55)',rx:9,class:'growx',style:`transition-delay:${i*.12}s`},s);
+  el('text',{x:x(r[2])+8,y:y+18,style:'fill:#fff;font-weight:800;font-size:12.5px'},s).textContent='₹'+(r[1]==r[2]?r[1]:r[1]+'–'+r[2])+'k'});
+ el('text',{x:L,y:244,style:'font-size:12px'},s).textContent='₹ thousand of capex per tonne of annual capacity';})();
+</script>
+</body>
+</html>
